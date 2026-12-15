@@ -12,183 +12,222 @@
 <link rel="alternate" hreflang="es" href="https://coarasapilar-lang.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="top">
-  <a class="top__name" href="#inicio"><span class="dot" aria-hidden="true"></span>Pilar Coarasa Díaz</a>
+  <a class="top__name" href="#perfil">Pilar Coarasa Díaz</a>
   <nav aria-label="Principal">
-    <a href="#trabajo">Trabajo</a>
-    <a class="hide-sm" href="#sobre">Sobre mí</a>
-    <a class="hide-sm" href="#contacto">Contacto</a>
+    <a class="navlink hide-sm" href="#perfil">Perfil</a>
+    <a class="navlink hide-sm" href="#cv">CV</a>
+    <a class="navlink" href="#hilo">Trabajos</a>
+    <a class="navlink hide-sm" href="#contacto">Contacto</a>
     <span class="lang"><span aria-current="true">ES</span><a href="en/index.html" hreflang="en" lang="en">EN</a></span>
   </nav>
 </header>
 
-<main id="main">
+<main id="main" class="deck">
 
-<!-- INICIO -->
-<section class="hero" id="inicio">
-  <div class="wrap hero__grid">
-    <div>
-      <div class="beads" role="img" aria-label="Pilar, escrito con abalorios de letras ensartados en un hilo">
-        <img src="assets/img/stickers/bead-p.png" alt=""><img src="assets/img/stickers/bead-i.png" alt=""><img src="assets/img/stickers/bead-l.png" alt=""><img src="assets/img/stickers/bead-a.png" alt=""><img src="assets/img/stickers/bead-r.png" alt="">
-      </div>
-      <h1>Diseñadora UX/UI que convierte la <em>investigación con personas</em> en producto digital <em>claro y útil</em>.</h1>
-      <p class="hero__sub">Barcelona · Caso destacado: <span>Hilo</span>, app de salud para pacientes crónicos</p>
-      <div class="btns">
-        <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>
-          Descargar CV</a>
-        <a class="btn btn--ghost" href="mailto:coarasapilar@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Email</a>
-        <a class="btn btn--ghost" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
-          LinkedIn</a>
-      </div>
-    </div>
-
-    <div class="hero__photo">
-      <figure class="polaroid polaroid--back" aria-hidden="true"><img src="assets/img/me/pilar-b.webp" alt=""></figure>
-      <figure class="polaroid polaroid--front">
-        <span class="tape tape--top tape--lilac" aria-hidden="true"></span>
-        <img src="assets/img/me/pilar-a-bn.webp" alt="Retrato de Pilar Coarasa Díaz" width="900" height="1125">
-        <figcaption>Pilar · Barcelona</figcaption>
-      </figure>
-      <img class="sticker clip" src="assets/img/stickers/clip-pink.png" alt="">
-      <img class="sticker heart" src="assets/img/stickers/heart-yellow.png" alt="">
-      <p class="postit" aria-hidden="true">¡hola! diseño pensando en quien tengo delante</p>
-    </div>
-  </div>
-  <a class="scroll-cue" href="#trabajo">mis trabajos
-    <svg viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2v20M3 15l7 7 7-7"/></svg>
-  </a>
-</section>
-
-<!-- TRABAJO -->
-<section id="trabajo">
-  <div class="wrap">
-    <p class="eyebrow reveal">Trabajo seleccionado</p>
-    <h2 class="section-title reveal">Proyectos</h2>
-    <p class="section-lead reveal">Haz clic en cada portada para ver el proyecto completo.</p>
-
-    <div class="works">
-      <a class="work reveal" href="hilo.html">
-        <div class="work__sheet">
-          <span class="tape tape--tl" aria-hidden="true"></span>
-          <span class="tape tape--tr" aria-hidden="true"></span>
-          <div class="work__cover cover-hilo">
-            <span class="logo" aria-hidden="true"><i></i>hilo</span>
-            <img src="assets/img/hilo/hero-1.jpg" alt="Hilo: registro de síntomas por voz">
-            <img src="assets/img/hilo/hero-2.jpg" alt="Hilo: resumen para la visita">
-            <img src="assets/img/hilo/hero-3.jpg" alt="Hilo: vista del médico con pacientes que requieren atención">
-          </div>
-          <div class="work__body">
-            <p class="work__meta">Proyecto final de máster · 2026</p>
-            <h3 class="work__title">Hilo <span class="arrow" aria-hidden="true">→</span></h3>
-            <p class="work__desc">Continuidad clínica para pacientes crónicos. Diseño UX/UI end-to-end de una app que conecta al paciente con su médico entre visitas.</p>
+  <!-- 1 · PERFIL -->
+  <section class="scene scene--lino" id="perfil" data-name="Perfil">
+    <div class="scene__inner">
+      <div class="wrap perfil">
+        <div>
+          <p class="perfil__kicker">
+            <span class="beads" role="img" aria-label="Pilar, escrito con abalorios de letras"><img src="assets/img/stickers/bead-p.png" alt=""><img src="assets/img/stickers/bead-i.png" alt=""><img src="assets/img/stickers/bead-l.png" alt=""><img src="assets/img/stickers/bead-a.png" alt=""><img src="assets/img/stickers/bead-r.png" alt=""></span>
+            Portfolio · UX/UI
+          </p>
+          <h1>Diseñadora UX/UI que convierte la <em>investigación con personas</em> en producto digital <em>claro y útil</em>.</h1>
+          <p class="perfil__sub">Barcelona · Caso destacado: <b>Hilo</b>, app de salud para pacientes crónicos</p>
+          <div class="btns">
+            <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Descargar CV ↓</a>
+            <a class="btn" href="mailto:coarasapilar@gmail.com">Email</a>
+            <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
-      </a>
 
-      <a class="work reveal" href="almacen.html">
-        <div class="work__sheet">
+        <article class="ficha sheet sheet--ficha drop" aria-label="Ficha personal">
+          <img class="sticker s1" src="assets/img/stickers/star-gold.png" alt="">
+          <img class="sticker clip" src="assets/img/stickers/clip-gold.png" alt="">
+          <div class="ficha__head"><span>Ficha personal</span><span>Nº 2026 · BCN</span></div>
+          <div class="ficha__body">
+            <figure class="ficha__photo"><img src="assets/img/me/pilar-a-bn.webp" alt="Retrato de Pilar Coarasa Díaz" width="900" height="1125"></figure>
+            <dl>
+              <dt>Nombre</dt><dd>Pilar Coarasa Díaz</dd>
+              <dt>Profesión</dt><dd>Diseñadora UX/UI</dd>
+              <dt>Base</dt><dd>Barcelona</dd>
+              <dt>Formación</dt><dd>Máster en Diseño UX/UI · NEOLAND</dd>
+              <dt>Idiomas</dt><dd>Español (nativo) · Inglés C1</dd>
+            </dl>
+          </div>
+          <p class="ficha__foot">Busco mi primer rol en UX/UI donde crecer, aportar y seguir aprendiendo en un equipo real.</p>
+          <span class="stamp" aria-hidden="true">Disponible</span>
+          <img class="sticker s2" src="assets/img/stickers/star-pink.png" alt="">
+        </article>
+      </div>
+    </div>
+    <div class="scene__shade"></div>
+  </section>
+
+  <!-- 2 · CV -->
+  <section class="scene scene--lino" id="cv" data-name="Sobre mí · CV">
+    <div class="scene__inner">
+      <div class="wrap cv">
+        <div class="cv__sheet sheet">
           <span class="tape tape--top tape--pink" aria-hidden="true"></span>
-          <div class="work__cover cover-almacen">
-            <img class="photo" src="assets/img/almacen/fachada-noche.webp" alt="Fachada de El Almacén iluminada de noche, con toldos a rayas y mesas en la vereda">
-            <img class="seal" src="assets/img/almacen/sello.png" alt="">
+          <div class="cv__title">
+            <div><p class="cv__label">Expediente</p><h2>Sobre mí · Currículum</h2></div>
+            <div class="btns">
+              <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↓</a>
+              <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn" href="mailto:coarasapilar@gmail.com">Email ↗</a>
+            </div>
           </div>
-          <div class="work__body">
-            <p class="work__meta">Rediseño web · Restaurante</p>
-            <h3 class="work__title">Almacén CT &amp; Cía <span class="arrow" aria-hidden="true">→</span></h3>
-            <p class="work__desc">Rediseño de la web de un restaurante de campo familiar, en un antiguo almacén de ramos generales de 1885.</p>
+          <div class="cv__grid">
+            <div>
+              <h3 class="big">De leer a las personas en una sala a diseñarlo en una pantalla.</h3>
+              <div class="cv__blurb">
+                <p>Soy diseñadora UX/UI con base en Barcelona y formación intensiva en NEOLAND. Antes del diseño digital pasé siete años en alta gastronomía liderando equipos y diseñando experiencias de servicio.</p>
+                <p>Ahí aprendí a leer a las personas, a trabajar bajo presión con margen de error cero y a pensar en quien tienes delante antes que en el producto. Hoy aplico esa misma mentalidad al producto digital. Busco mi primer rol en UX/UI donde crecer, aportar y seguir aprendiendo en un equipo real.</p>
+              </div>
+              <div class="cv__block">
+                <p class="cv__label">Experiencia</p>
+                <p class="cv__lead">Mi trayectoria en hostelería me formó como profesional orientada al usuario: liderazgo de equipos, gestión de procesos complejos y diseño de experiencias de servicio end-to-end — directamente transferibles al producto digital.</p>
+                <div class="xp">
+                  <div class="row"><div><div class="role">UX/UI Designer — Proyecto Final de Máster</div><div class="org">NEOLAND, Barcelona</div><div class="desc">Producto digital de punta a punta: investigación con usuarios, definición del problema, wireframes, UI de alta fidelidad, design system y handoff. Presentado y defendido ante panel del sector.</div></div><div class="yr">2025 – 2026</div></div>
+                  <div class="row"><div><div class="role">Cocinera</div><div class="org">Bastard Coffee, Barcelona</div><div class="desc">Producción con foco en calidad, detalle estético y experiencia del cliente en un entorno de alta exigencia.</div></div><div class="yr">2024 – 2025</div></div>
+                  <div class="row"><div><div class="role">Sommelier (suplencia)</div><div class="org">Xanglot, Barcelona</div><div class="desc">Gestión integral del servicio de bebidas y diseño de experiencias sensoriales personalizadas para cada cliente.</div></div><div class="yr">2023 – 2024</div></div>
+                  <div class="row"><div><div class="role">Camarera de barra</div><div class="org">Bar X by Ricard Camarena, Valencia</div><div class="desc">Entorno fast-paced de alta exigencia, con foco constante en la satisfacción del cliente.</div></div><div class="yr">2022 – 2023</div></div>
+                  <div class="row"><div><div class="role">Jefa de cocina</div><div class="org">El Almacén CT &amp; Cía.</div><div class="desc">Liderazgo de equipo end-to-end: menús, control de stock, gestión de pedidos y horarios.</div></div><div class="yr">2018 – 2021</div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="cv__block">
+                <p class="cv__label">Habilidades</p>
+                <div class="skills">
+                  <div class="row"><span class="k">Herramientas</span><span class="v">Figma, FigJam, Adobe XD, Tokens Studio, ProtoPie, Hotjar, GA4, Mixpanel, v0, Lovable, Bolt, HTML, CSS</span></div>
+                  <div class="row"><span class="k">UX</span><span class="v">User research, entrevistas, usability testing, personas, journey maps, service blueprints, arquitectura de información, UX writing</span></div>
+                  <div class="row"><span class="k">UI</span><span class="v">Design systems, variables, motion design, microinteracciones, wireframes, prototipado de alta fidelidad</span></div>
+                  <div class="row"><span class="k">Métodos</span><span class="v">Design Thinking, Lean UX, Design Sprint, Scrum/Kanban, UCD, heurísticas de Nielsen</span></div>
+                  <div class="row"><span class="k">Idiomas</span><span class="v">Español (nativo) · Inglés C1</span></div>
+                </div>
+              </div>
+              <div class="cv__block">
+                <p class="cv__label">Formación</p>
+                <div class="xp">
+                  <div class="row"><div><div class="role">Máster en Diseño UX/UI</div><div class="org">NEOLAND, Barcelona</div></div><div class="yr">2024 – 2025</div></div>
+                  <div class="row"><div><div class="role">Curso Intensivo de Diseño con Figma</div><div class="org">ESPAI escola d'informàtica i disseny</div></div><div class="yr">2026</div></div>
+                  <div class="row"><div><div class="role">Tecnicatura Superior en Sommelier</div><div class="org">Centro Argentino de Vinos y Espirituosas</div></div><div class="yr">2021 – 2023</div></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </a>
+      </div>
     </div>
-  </div>
-</section>
+    <div class="scene__shade"></div>
+  </section>
 
-<!-- SOBRE MÍ -->
-<section id="sobre">
-  <div class="wrap">
-    <p class="eyebrow reveal">Sobre mí</p>
-    <div class="about">
-      <div class="reveal">
-        <h2>De leer a las personas en una sala a diseñarlo en una pantalla.</h2>
-        <p>Soy diseñadora UX/UI con base en Barcelona y formación intensiva en NEOLAND. Antes del diseño digital pasé siete años en alta gastronomía liderando equipos y diseñando experiencias de servicio.</p>
-        <p>Ahí aprendí a leer a las personas, a trabajar bajo presión con margen de error cero y a pensar en quien tienes delante antes que en el producto. Hoy aplico esa misma mentalidad al producto digital. Busco mi primer rol en UX/UI donde crecer, aportar y seguir aprendiendo en un equipo real.</p>
-        <div class="links-row">
-          <a href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="mailto:coarasapilar@gmail.com">Email ↗</a>
-          <a href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↗</a>
+  <!-- 3 · HILO -->
+  <section class="scene scene--rosa" id="hilo" data-name="Trabajo 01 · Hilo">
+    <div class="scene__inner">
+      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Hilo · continuidad clínica ·</span><span>Hilo · continuidad clínica ·</span></div></div>
+      <div class="project">
+        <div class="project__card">
+          <a class="project__cover" href="hilo.html" aria-label="Ver el caso Hilo">
+            <div class="folder">
+              <div class="folder__back"></div>
+              <span class="folder__tab">01 · Hilo</span>
+              <div class="folder__phones">
+                <img src="assets/img/hilo/hero-1.jpg" alt="Hilo: registro de síntomas por voz">
+                <img src="assets/img/hilo/hero-2.jpg" alt="Hilo: resumen para la visita">
+                <img src="assets/img/hilo/hero-3.jpg" alt="Hilo: vista del médico con pacientes que requieren atención">
+              </div>
+              <div class="folder__front"><span>UX/UI end-to-end</span><span>2026</span></div>
+              <img class="sticker clip" src="assets/img/stickers/clip-pink.png" alt="">
+              <img class="sticker s1" src="assets/img/stickers/star-olive.png" alt="">
+            </div>
+          </a>
+          <div class="project__info sheet">
+            <span class="tape tape--top" aria-hidden="true"></span>
+            <p class="project__index">Trabajos · 01 / 02</p>
+            <h2>Hilo</h2>
+            <p class="project__index" style="text-transform:none;letter-spacing:.02em">Proyecto final de máster · 2026</p>
+            <p class="project__desc">Continuidad clínica para pacientes crónicos. Diseño UX/UI end-to-end de una app que conecta al paciente con su médico entre visitas.</p>
+            <a class="btn btn--olive" href="hilo.html">Ver caso →</a>
+          </div>
         </div>
       </div>
-      <div class="skills reveal">
-        <span class="tape tape--tl" aria-hidden="true"></span>
-        <div class="row"><span class="k">Herramientas</span><span class="v">Figma, FigJam, Adobe XD, Tokens Studio, ProtoPie, Hotjar, GA4, Mixpanel, v0, Lovable, Bolt, HTML, CSS</span></div>
-        <div class="row"><span class="k">UX</span><span class="v">User research, entrevistas, usability testing, personas, journey maps, service blueprints, arquitectura de información, UX writing</span></div>
-        <div class="row"><span class="k">UI</span><span class="v">Design systems, variables, motion design, microinteracciones, wireframes, prototipado de alta fidelidad</span></div>
-        <div class="row"><span class="k">Métodos</span><span class="v">Design Thinking, Lean UX, Design Sprint, Scrum/Kanban, UCD, heurísticas de Nielsen</span></div>
-        <div class="row"><span class="k">Idiomas</span><span class="v">Español (nativo) · Inglés C1</span></div>
+    </div>
+    <div class="scene__shade"></div>
+  </section>
+
+  <!-- 4 · ALMACÉN -->
+  <section class="scene scene--oliva" id="almacen" data-name="Trabajo 02 · Almacén">
+    <div class="scene__inner">
+      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Almacén CT &amp; Cía ·</span><span>Almacén CT &amp; Cía ·</span></div></div>
+      <div class="project">
+        <div class="project__card">
+          <div class="project__info sheet">
+            <span class="tape tape--top tape--pink" aria-hidden="true"></span>
+            <p class="project__index">Trabajos · 02 / 02</p>
+            <h2>Almacén CT&nbsp;&amp;&nbsp;Cía</h2>
+            <p class="project__index" style="text-transform:none;letter-spacing:.02em">Rediseño web · Restaurante</p>
+            <p class="project__desc">Rediseño de la web de un restaurante de campo familiar, en un antiguo almacén de ramos generales de 1885.</p>
+            <a class="btn btn--solid" href="almacen.html">Ver caso →</a>
+          </div>
+          <a class="project__cover" href="almacen.html" aria-label="Ver el caso Almacén CT & Cía">
+            <div class="pile">
+              <figure class="polaroid p1"><span class="tape tape--tl tape--clear" aria-hidden="true"></span><img src="assets/img/almacen/fachada-noche.webp" alt="Fachada de El Almacén iluminada de noche, con toldos a rayas y mesas en la vereda"><figcaption>Azcuénaga, hoy</figcaption></figure>
+              <figure class="polaroid p2"><img src="assets/img/almacen/historia-fachada.webp" alt="Fotografía antigua de la fachada del almacén de ramos generales"><figcaption>la esquina, en sus inicios</figcaption></figure>
+              <img class="sticker seal" src="assets/img/almacen/sello.png" alt="">
+              <img class="sticker s1" src="assets/img/stickers/star-gold.png" alt="">
+            </div>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+    <div class="scene__shade"></div>
+  </section>
 
-<!-- EXPERIENCIA Y FORMACIÓN -->
-<section id="experiencia" style="padding-top:0">
-  <div class="wrap xp-wrap">
-    <div>
-      <p class="eyebrow reveal">Experiencia</p>
-      <p class="xp-lead reveal">Mi trayectoria en hostelería me formó como profesional orientada al usuario: liderazgo de equipos, gestión de procesos complejos y diseño de experiencias de servicio end-to-end — directamente transferibles al producto digital.</p>
-      <div class="xp reveal">
-        <div class="row"><div><div class="role">UX/UI Designer — Proyecto Final de Máster</div><div class="org">NEOLAND, Barcelona</div><div class="desc">Producto digital de punta a punta: investigación con usuarios, definición del problema, wireframes, UI de alta fidelidad, design system y handoff. Presentado y defendido ante panel del sector.</div></div><div class="yr">2025 – 2026</div></div>
-        <div class="row"><div><div class="role">Cocinera</div><div class="org">Bastard Coffee, Barcelona</div><div class="desc">Producción con foco en calidad, detalle estético y experiencia del cliente en un entorno de alta exigencia.</div></div><div class="yr">2024 – 2025</div></div>
-        <div class="row"><div><div class="role">Sommelier (suplencia)</div><div class="org">Xanglot, Barcelona</div><div class="desc">Gestión integral del servicio de bebidas y diseño de experiencias sensoriales personalizadas para cada cliente.</div></div><div class="yr">2023 – 2024</div></div>
-        <div class="row"><div><div class="role">Camarera de barra</div><div class="org">Bar X by Ricard Camarena, Valencia</div><div class="desc">Entorno fast-paced de alta exigencia, con foco constante en la satisfacción del cliente.</div></div><div class="yr">2022 – 2023</div></div>
-        <div class="row"><div><div class="role">Jefa de cocina</div><div class="org">El Almacén CT &amp; Cía.</div><div class="desc">Liderazgo de equipo end-to-end: menús, control de stock, gestión de pedidos y horarios.</div></div><div class="yr">2018 – 2021</div></div>
+  <!-- 5 · CONTACTO -->
+  <section class="scene scene--lino" id="contacto" data-name="Contacto">
+    <div class="scene__inner">
+      <div class="contact">
+        <div class="postal sheet">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <div class="postal__left">
+            <p class="eyebrow">Contacto</p>
+            <h2>¿Diseñamos algo juntos?</h2>
+            <a class="mail" href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com</a>
+            <div class="btns">
+              <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn" href="mailto:coarasapilar@gmail.com">Email ↗</a>
+              <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↓</a>
+            </div>
+          </div>
+          <div class="postal__right" aria-hidden="true">
+            <div class="postal__stampbox"><img src="assets/img/stickers/star-pink.png" alt=""></div>
+            <div class="postmark">Barcelona<br>· 2026 ·</div>
+            <div class="postal__lines"><div>Para: tu equipo</div><div>De: Pilar Coarasa Díaz</div><div>Barcelona</div></div>
+          </div>
+        </div>
+        <div class="foot"><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — diseñado y codeado a mano</span></div>
       </div>
     </div>
-    <div id="formacion">
-      <p class="eyebrow reveal">Formación</p>
-      <div class="xp reveal">
-        <div class="row"><div><div class="role">Máster en Diseño UX/UI</div><div class="org">NEOLAND, Barcelona</div></div><div class="yr">2024 – 2025</div></div>
-        <div class="row"><div><div class="role">Curso Intensivo de Diseño con Figma</div><div class="org">ESPAI escola d'informàtica i disseny</div></div><div class="yr">2026</div></div>
-        <div class="row"><div><div class="role">Tecnicatura Superior en Sommelier</div><div class="org">Centro Argentino de Vinos y Espirituosas</div></div><div class="yr">2021 – 2023</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section id="contacto" class="contact">
-  <img class="sticker star" src="assets/img/stickers/star.png" alt="">
-  <img class="sticker squiggle" src="assets/img/stickers/squiggle.png" alt="">
-  <div class="wrap">
-    <p class="eyebrow reveal" style="justify-content:center">Contacto</p>
-    <h2 class="reveal">¿Diseñamos algo juntos?</h2>
-    <a class="mail reveal" href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com</a>
-    <div class="btns reveal">
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn btn--ghost" href="mailto:coarasapilar@gmail.com">Email ↗</a>
-      <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↗</a>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 · Pilar Coarasa Díaz</span>
-    <span>Barcelona — diseñado y codeado a mano</span>
-  </div>
-</footer>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="chapter" role="navigation" aria-label="Apartados">
+  <button class="prev" type="button" aria-label="Apartado anterior">↑</button>
+  <b aria-live="polite">Perfil</b>
+  <button class="next" type="button" aria-label="Apartado siguiente">↓</button>
+</div>
 
 <script src="assets/js/site.js"></script>
 </body>

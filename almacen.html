@@ -10,18 +10,19 @@
 <link rel="alternate" hreflang="en" href="https://coarasapilar-lang.github.io/en/almacen.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="top">
-  <a class="top__name" href="index.html"><span class="dot" aria-hidden="true"></span>Pilar Coarasa Díaz</a>
+  <a class="top__name" href="index.html">Pilar Coarasa Díaz</a>
   <nav aria-label="Principal">
-    <a href="index.html#trabajo">Trabajo</a>
-    <a class="hide-sm" href="index.html#sobre">Sobre mí</a>
-    <a class="hide-sm" href="index.html#contacto">Contacto</a>
+    <a class="navlink hide-sm" href="index.html#perfil">Perfil</a>
+    <a class="navlink hide-sm" href="index.html#cv">CV</a>
+    <a class="navlink" href="index.html#hilo">Trabajos</a>
+    <a class="navlink hide-sm" href="index.html#contacto">Contacto</a>
     <span class="lang"><span aria-current="true">ES</span><a href="en/almacen.html" hreflang="en" lang="en">EN</a></span>
   </nav>
 </header>
@@ -29,7 +30,7 @@
 <main id="main">
 <section class="case-hero" style="padding-bottom:0">
   <div class="wrap">
-    <a class="back" href="index.html#trabajo">← Volver a proyectos</a>
+    <a class="back" href="index.html#almacen">← Volver a proyectos</a>
     <div class="case-intro">
       <div>
         <p class="eyebrow">Caso de estudio</p>
@@ -64,8 +65,9 @@
   </div>
 </section>
 
-<section style="padding-top:40px">
-  <div class="wrap">
+<div class="wrap">
+<article class="sheet case-paper">
+  <span class="tape tape--top tape--pink" aria-hidden="true"></span>
 
     <div class="case-block reveal">
       <div class="side"><div class="n">01</div><div class="lbl">Contexto</div></div>
@@ -101,19 +103,17 @@
       </div>
     </div>
 
-    <div class="next-case">
-      <a class="back" href="index.html#trabajo" style="margin:0">← Volver a proyectos</a>
-      <a href="hilo.html">Ver también: Hilo →</a>
-    </div>
-  </div>
-</section>
+</article>
+</div>
+<div class="next-case">
+  <a class="back" href="index.html#almacen" style="margin:0">← Volver a proyectos</a>
+  <a class="next" href="hilo.html">Ver también: Hilo →</a>
+</div>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="site-foot">
     <span>© 2026 · Pilar Coarasa Díaz</span>
     <span>Barcelona — diseñado y codeado a mano</span>
-  </div>
 </footer>
 <script src="assets/js/site.js"></script>
 </body>
