@@ -87,14 +87,18 @@ em{font-style:italic}
    HOME · escenas a pantalla completa que se apilan al hacer scroll
    ========================================================= */
 .deck{position:relative}
-.scene{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:clip}
-.scene+.scene{box-shadow:0 -20px 40px -22px rgba(30,22,10,.6)}
-.scene__inner{position:relative;width:100%;transform-origin:50% 30%;will-change:transform}
-.scene__shade{position:absolute;inset:0;background:#1d170e;opacity:0;pointer-events:none;z-index:20}
-.scene--lino{background:var(--lino) var(--tex-lino);background-size:400px}
-.scene--rosa{background:var(--rosa) var(--tex-rosa);background-size:450px}
-.scene--oliva{background:var(--oliva) var(--tex-oliva);background-size:450px;color:var(--crema)}
-.scene--hoja{background:#F2EBDD var(--tex-acuarela);background-size:450px}
+/* fondos fijos: el color cambia mientras pasas de un apartado a otro */
+.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bgs i{position:absolute;inset:0;opacity:0}
+.bgs .bg--lino{background:var(--lino) var(--tex-lino);background-size:400px;opacity:1}
+.bgs .bg--rosa{background:var(--rosa) var(--tex-rosa);background-size:450px}
+.bgs .bg--oliva{background:var(--oliva) var(--tex-oliva);background-size:450px}
+html,body{overflow-x:clip}
+.scene{position:relative;min-height:100vh;min-height:100svh}
+.scene__inner{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;width:100%}
+.scene__shade{display:none}
+.scene--oliva{color:var(--crema)}
+[data-m]{will-change:translate,rotate,scale,opacity}
 
 /* ---------- 1 · perfil ---------- */
 .perfil{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;padding-block:110px 80px}
@@ -191,7 +195,7 @@ a.project__cover{display:block;cursor:pointer}
 .folder__front{position:absolute;left:0;right:0;bottom:0;height:44%;border-radius:4px 4px 6px 6px;background:#D8C9A0 var(--tex-ficha);background-size:400px;
   box-shadow:0 -6px 14px -6px rgba(40,30,15,.35);z-index:3;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;font-family:var(--type);font-size:.78rem;color:var(--ink-2)}
 .folder__phones{position:absolute;inset:4% 7% 18%;display:flex;justify-content:center;align-items:flex-start;gap:3%;z-index:2}
-.folder__phones img{width:30%;background:#fff;padding:4px;border-radius:8px;box-shadow:0 6px 16px -6px rgba(40,30,15,.45);will-change:transform}
+.folder__phones img{width:30%;background:#fff;padding:4px;border-radius:8px;box-shadow:0 6px 16px -6px rgba(40,30,15,.45)}
 .folder .clip{width:60px;top:-34px;right:14%;transform:rotate(6deg);z-index:6}
 .folder .s1{width:50px;left:-22px;bottom:34%;transform:rotate(-18deg)}
 
@@ -327,5 +331,10 @@ ul.clean li::before{content:"✶";position:absolute;left:0;top:0;color:var(--oli
   .reveal{opacity:1;translate:none;transition:none}
   .drop{animation:none}
   .scroll-hint i{animation:none}
-  .scene{position:relative}
+  [data-m]{translate:none!important;rotate:none!important;scale:none!important;opacity:1!important}
 }
+
+/* stickers sueltos del CV */
+.cv__sheet .cv__s1{width:58px;left:-24px;top:-22px;transform:rotate(-14deg);z-index:3}
+.cv__sheet .cv__s2{width:64px;right:-18px;top:40%;transform:rotate(8deg);z-index:3}
+@media(max-width:640px){.cv__sheet .cv__s1{width:44px;left:-10px}.cv__sheet .cv__s2{display:none}}

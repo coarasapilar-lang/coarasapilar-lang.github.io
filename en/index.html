@@ -29,28 +29,30 @@
   </nav>
 </header>
 
+<div class="bgs" aria-hidden="true"><i class="bg--lino"></i><i class="bg--rosa"></i><i class="bg--oliva"></i></div>
+
 <main id="main" class="deck">
 
   <!-- 1 · PERFIL -->
-  <section class="scene scene--lino" id="perfil" data-name="Profile">
+  <section class="scene scene--lino" id="perfil" data-name="Profile" data-hold="0.5">
     <div class="scene__inner">
       <div class="wrap perfil">
         <div>
-          <p class="perfil__kicker">
+          <p class="perfil__kicker" data-m='{"out":[-20,-25,-8,1,0]}'>
             <span class="beads" role="img" aria-label="Pilar, spelled with letter beads"><img src="../assets/img/stickers/bead-p.png" alt=""><img src="../assets/img/stickers/bead-i.png" alt=""><img src="../assets/img/stickers/bead-l.png" alt=""><img src="../assets/img/stickers/bead-a.png" alt=""><img src="../assets/img/stickers/bead-r.png" alt=""></span>
             Portfolio · UX/UI
           </p>
-          <h1>UX/UI designer who turns <em>research with people</em> into <em>clear, useful</em> digital products.</h1>
-          <p class="perfil__sub">Barcelona · Featured case: <b>Hilo</b>, a health app for chronic patients</p>
-          <div class="btns">
+          <h1 data-m='{"hold":[0,-3,0,1],"out":[-35,-12,-6,0.9,0]}'>Diseñadora UX/UI que convierte la <em>investigación con personas</em> en producto digital <em>claro y útil</em>.</h1>
+          <p class="perfil__sub" data-m='{"out":[-25,6,0,1,0]}'>Barcelona · Featured case: <b>Hilo</b>, a health app for chronic patients</p>
+          <div class="btns" data-m='{"out":[-10,35,8,1,0]}'>
             <a class="btn btn--solid" href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Download CV (ES) ↓</a>
             <a class="btn" href="mailto:coarasapilar@gmail.com">Email</a>
             <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
 
-        <article class="ficha sheet sheet--ficha drop" aria-label="Personal record">
-          <img class="sticker s1" src="../assets/img/stickers/star-gold.png" alt="">
+        <article class="ficha sheet sheet--ficha drop" aria-label="Personal record" data-m='{"hold":[-3,-5,6,1.04],"out":[30,-55,25,0.8,0]}'>
+          <img class="sticker s1" src="../assets/img/stickers/star-gold.png" alt="" data-m='{"hold":[0,0,90,1.2],"out":[-10,-10,200,1.5,0]}'>
           <img class="sticker clip" src="../assets/img/stickers/clip-gold.png" alt="">
           <div class="ficha__head"><span>Personal record</span><span>Nº 2026 · BCN</span></div>
           <div class="ficha__body">
@@ -65,7 +67,7 @@
           </div>
           <p class="ficha__foot">Looking for my first UX/UI role, where I can grow, contribute and keep learning in a real team.</p>
           <span class="stamp" aria-hidden="true">Available</span>
-          <img class="sticker s2" src="../assets/img/stickers/star-pink.png" alt="">
+          <img class="sticker s2" src="../assets/img/stickers/star-pink.png" alt="" data-m='{"hold":[0,0,-120,1.2],"out":[10,20,-200,1.5,0]}'>
         </article>
       </div>
     </div>
@@ -73,12 +75,14 @@
   </section>
 
   <!-- 2 · CV -->
-  <section class="scene scene--lino" id="cv" data-name="About · CV">
+  <section class="scene scene--lino" id="cv" data-name="About · CV" data-hold="0.3">
     <div class="scene__inner">
       <div class="wrap cv">
-        <div class="cv__sheet sheet">
-          <span class="tape tape--top tape--pink" aria-hidden="true"></span>
-          <div class="cv__title">
+        <div class="cv__sheet sheet" data-m='{"in":[0,45,7,0.9,0],"out":[-8,-55,-8,0.85,0]}'>
+          <span class="tape tape--top tape--pink" aria-hidden="true" data-m='{"in":[15,-25,-40,1,0],"d":0.45}'></span>
+          <img class="sticker cv__s1" src="../assets/img/stickers/star-olive.png" alt="" data-m='{"in":[-30,-30,-220,1.6,0],"d":0.55,"hold":[0,0,60,1]}'>
+          <img class="sticker cv__s2" src="../assets/img/stickers/clip-pink.png" alt="" data-m='{"in":[30,-10,60,1,0],"d":0.6}'>
+          <div class="cv__title" data-m='{"in":[0,-6,0,1,0],"d":0.3}'>
             <div><p class="cv__label">File</p><h2>About me · Résumé</h2></div>
             <div class="btns">
               <a class="btn btn--solid" href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>CV (ES) ↓</a>
@@ -87,7 +91,7 @@
             </div>
           </div>
           <div class="cv__grid">
-            <div>
+            <div data-m='{"in":[-18,4,-2,1,0],"d":0.35}'>
               <h3 class="big">From reading people in a dining room to designing for them on a screen.</h3>
               <div class="cv__blurb">
                 <p>I'm a UX/UI designer based in Barcelona, with intensive training at NEOLAND. Before digital design, I spent seven years in fine dining, leading teams and designing service experiences.</p>
@@ -105,7 +109,7 @@
                 </div>
               </div>
             </div>
-            <div>
+            <div data-m='{"in":[18,8,2,1,0],"d":0.45}'>
               <div class="cv__block">
                 <p class="cv__label">Skills</p>
                 <div class="skills">
@@ -133,27 +137,27 @@
   </section>
 
   <!-- 3 · HILO -->
-  <section class="scene scene--rosa" id="hilo" data-name="Work 01 · Hilo">
+  <section class="scene scene--rosa" id="hilo" data-name="Work 01 · Hilo" data-hold="0.9">
     <div class="scene__inner">
       <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Hilo · clinical continuity ·</span><span>Hilo · clinical continuity ·</span></div></div>
       <div class="project">
         <div class="project__card">
-          <a class="project__cover" href="hilo.html" aria-label="See the Hilo case">
+          <a class="project__cover" href="hilo.html" aria-label="See the Hilo case" data-m='{"in":[-50,35,-14,0.8,0],"hold":[2,-2,3,1.03],"out":[-45,-45,-12,0.8,0]}'>
             <div class="folder">
               <div class="folder__back"></div>
               <span class="folder__tab">01 · Hilo</span>
               <div class="folder__phones">
-                <img src="../assets/img/hilo/hero-1.jpg" alt="Hilo: voice symptom logging">
-                <img src="../assets/img/hilo/hero-2.jpg" alt="Hilo: visit summary">
-                <img src="../assets/img/hilo/hero-3.jpg" alt="Hilo: doctor view with patients who need attention">
+                <img src="../assets/img/hilo/hero-1.jpg" alt="Hilo: voice symptom logging" data-m='{"in":[0,30,0,1,1],"d":0.35,"hold":[-4,-9,-12,1.08],"out":[-10,-40,-30,1,0]}'>
+                <img src="../assets/img/hilo/hero-2.jpg" alt="Hilo: visit summary" data-m='{"in":[0,34,0,1,1],"d":0.45,"hold":[0,-15,0,1.14],"out":[0,-55,0,1,0]}'>
+                <img src="../assets/img/hilo/hero-3.jpg" alt="Hilo: doctor view with patients who need attention" data-m='{"in":[0,30,0,1,1],"d":0.55,"hold":[4,-9,12,1.08],"out":[10,-40,30,1,0]}'>
               </div>
               <div class="folder__front"><span>UX/UI end-to-end</span><span>2026</span></div>
-              <img class="sticker clip" src="../assets/img/stickers/clip-pink.png" alt="">
-              <img class="sticker s1" src="../assets/img/stickers/star-olive.png" alt="">
+              <img class="sticker clip" src="../assets/img/stickers/clip-pink.png" alt="" data-m='{"in":[5,-30,50,1,0],"d":0.6}'>
+              <img class="sticker s1" src="../assets/img/stickers/star-olive.png" alt="" data-m='{"in":[-20,20,-220,1.6,0],"d":0.5,"hold":[0,0,140,1.2]}'>
             </div>
           </a>
-          <div class="project__info sheet">
-            <span class="tape tape--top" aria-hidden="true"></span>
+          <div class="project__info sheet" data-m='{"in":[55,15,14,0.9,0],"d":0.15,"hold":[0,-4,-2,1],"out":[45,-50,16,0.9,0]}'>
+            <span class="tape tape--top" aria-hidden="true" data-m='{"in":[0,-20,-25,1.3,0],"d":0.55}'></span>
             <p class="project__index">Work · 01 / 02</p>
             <h2>Hilo</h2>
             <p class="project__index" style="text-transform:none;letter-spacing:.02em">Master's final project · 2026</p>
@@ -167,13 +171,13 @@
   </section>
 
   <!-- 4 · ALMACÉN -->
-  <section class="scene scene--oliva" id="almacen" data-name="Work 02 · Almacén">
+  <section class="scene scene--oliva" id="almacen" data-name="Work 02 · Almacén" data-hold="0.9">
     <div class="scene__inner">
       <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Almacén CT &amp; Cía ·</span><span>Almacén CT &amp; Cía ·</span></div></div>
       <div class="project">
         <div class="project__card">
-          <div class="project__info sheet">
-            <span class="tape tape--top tape--pink" aria-hidden="true"></span>
+          <div class="project__info sheet" data-m='{"in":[-55,15,-12,0.9,0],"hold":[0,-4,2,1],"out":[-45,-50,-14,0.9,0]}'>
+            <span class="tape tape--top tape--pink" aria-hidden="true" data-m='{"in":[0,-20,25,1.3,0],"d":0.5}'></span>
             <p class="project__index">Work · 02 / 02</p>
             <h2>Almacén CT&nbsp;&amp;&nbsp;Cía</h2>
             <p class="project__index" style="text-transform:none;letter-spacing:.02em">Website redesign · Restaurant</p>
@@ -182,10 +186,10 @@
           </div>
           <a class="project__cover" href="almacen.html" aria-label="See the Almacén CT & Cía case">
             <div class="pile">
-              <figure class="polaroid p1"><span class="tape tape--tl tape--clear" aria-hidden="true"></span><img src="../assets/img/almacen/fachada-noche.webp" alt="El Almacén's façade lit up at night, with striped awnings and tables on the sidewalk"><figcaption>Azcuénaga, today</figcaption></figure>
-              <figure class="polaroid p2"><img src="../assets/img/almacen/historia-fachada.webp" alt="Old photograph of the general store's façade"><figcaption>the corner, in its early days</figcaption></figure>
-              <img class="sticker seal" src="../assets/img/almacen/sello.png" alt="">
-              <img class="sticker s1" src="../assets/img/stickers/star-gold.png" alt="">
+              <figure class="polaroid p1" data-m='{"in":[45,60,30,0.8,0],"d":0.1,"hold":[-2,-3,-4,1],"out":[35,-60,22,0.8,0]}'><span class="tape tape--tl tape--clear" aria-hidden="true"></span><img src="../assets/img/almacen/fachada-noche.webp" alt="El Almacén's façade lit up at night, with striped awnings and tables on the sidewalk"><figcaption>Azcuénaga, today</figcaption></figure>
+              <figure class="polaroid p2" data-m='{"in":[60,45,-45,0.8,0],"d":0.3,"hold":[3,3,5,1.04],"out":[55,-40,-30,0.8,0]}'><img src="../assets/img/almacen/historia-fachada.webp" alt="Old photograph of the general store's façade"><figcaption>the corner, in its early days</figcaption></figure>
+              <img class="sticker seal" src="../assets/img/almacen/sello.png" alt="" data-m='{"in":[0,0,-70,3,0],"d":0.7,"out":[0,-35,90,0.5,0]}'>
+              <img class="sticker s1" src="../assets/img/stickers/star-gold.png" alt="" data-m='{"in":[25,-30,220,1.6,0],"d":0.5,"hold":[0,0,-140,1.2]}'>
             </div>
           </a>
         </div>
@@ -195,11 +199,11 @@
   </section>
 
   <!-- 5 · CONTACTO -->
-  <section class="scene scene--lino" id="contacto" data-name="Contact">
+  <section class="scene scene--lino" id="contacto" data-name="Contact" data-hold="0.25">
     <div class="scene__inner">
       <div class="contact">
-        <div class="postal sheet">
-          <span class="tape tape--tl" aria-hidden="true"></span>
+        <div class="postal sheet" data-m='{"in":[0,65,-14,0.85,0]}'>
+          <span class="tape tape--tl" aria-hidden="true" data-m='{"in":[-20,-20,-35,1.2,0],"d":0.6}'></span>
           <div class="postal__left">
             <p class="eyebrow">Contact</p>
             <h2>Shall we design something together?</h2>
@@ -211,12 +215,12 @@
             </div>
           </div>
           <div class="postal__right" aria-hidden="true">
-            <div class="postal__stampbox"><img src="../assets/img/stickers/star-pink.png" alt=""></div>
-            <div class="postmark">Barcelona<br>· 2026 ·</div>
+            <div class="postal__stampbox" data-m='{"in":[30,-40,35,1.4,0],"d":0.5}'><img src="../assets/img/stickers/star-pink.png" alt=""></div>
+            <div class="postmark" data-m='{"in":[0,0,-90,2.5,0],"d":0.75}'>Barcelona<br>· 2026 ·</div>
             <div class="postal__lines"><div>To: your team</div><div>From: Pilar Coarasa Díaz</div><div>Barcelona</div></div>
           </div>
         </div>
-        <div class="foot"><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — designed and coded by hand</span></div>
+        <div class="foot" data-m='{"in":[0,10,0,1,0],"d":0.6}'><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — designed and coded by hand</span></div>
       </div>
     </div>
   </section>
