@@ -47,6 +47,7 @@ function start() {
   const sun = new THREE.DirectionalLight('#fff3e6', 2.2); sun.position.set(10, 40, 20); scene.add(sun);
 
   const time = { value: 0 };
+  const jt = { value: 0 }; // tiempo propio de la medusa (late más rápido al pasar el cursor)
 
   /* ---------- cielo (solo se ve sobre el agua) ---------- */
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
@@ -191,7 +192,7 @@ function start() {
 
   /* puntos del recorrido */
   const ST = {
-    intro: { pos: [0, 7, 34], look: [0, 0, 0] },
+    intro: { pos: [0, -5.5, 34], look: [0, -2.2, 14] },
     perfil: { pos: [0, -9, 8], look: [0, -11, -8] },
     hilo: { pos: [-3, -16, -16], look: [-7, -16.5, -30] },
     almacen: { pos: [7, -27.5, -45], look: [9, -30.5, -55] },
@@ -406,11 +407,16 @@ function start() {
     const mesh = new THREE.InstancedMesh(fish, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .35, metalness: .15, emissive: '#401500' }), n);
     for (let i = 0; i < n; i++) mesh.setColorAt(i, new THREE.Color(color[Math.floor(rnd() * color.length)]));
     const data = [];
-    for (let i = 0; i < n; i++) data.push({ a: rnd() * 6.28, r: radius * (.6 + rnd() * .6), y: (rnd() - .5) * 3, s: .6 + rnd() * .7, w: rnd() * 6 });
-    mesh.userData.update = (t) => {
+    for (let i = 0; i < n; i++) data.push({ a: rnd() * 6.28, r: radius * (.6 + rnd() * .6), y: (rnd() - .5) * 3, s: .6 + rnd() * .7, w: rnd() * 6, o: new THREE.Vector3() });
+    const cp = new THREE.Vector3(), push = new THREE.Vector3();
+    mesh.userData.update = (t, ray) => {
       for (let i = 0; i < n; i++) {
         const d = data[i]; const a = d.a + t * speed / d.r * 3;
         tmp.position.set(center.x + Math.cos(a) * d.r, center.y + d.y + Math.sin(t * .8 + d.w) * .4, center.z + Math.sin(a) * d.r * .7);
+        /* se apartan del cursor */
+        if (ray) { tmp.position.add(d.o); ray.closestPointToPoint(tmp.position, cp); const dist = cp.distanceTo(tmp.position);
+          if (dist < 3.2) { push.subVectors(tmp.position, cp).normalize().multiplyScalar((3.2 - dist) * .09); d.o.add(push); } }
+        d.o.multiplyScalar(.965); if (!ray) tmp.position.add(d.o);
         tmp.rotation.set(0, -a + (speed > 0 ? -Math.PI / 2 : Math.PI / 2), Math.sin(t * 9 + d.w) * .12);
         tmp.scale.setScalar(d.s); tmp.updateMatrix(); mesh.setMatrixAt(i, tmp.matrix);
       }
@@ -430,7 +436,7 @@ function start() {
   const jelly = new THREE.Group(); jelly.position.copy(JELLY); scene.add(jelly);
   const bellMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    uniforms: { t: time, ca: { value: C.pink }, cb: { value: C.lilac } },
+    uniforms: { t: jt, ca: { value: C.pink }, cb: { value: C.lilac } },
     vertexShader: `uniform float t; varying vec3 vN; varying vec3 vV; varying float vY;
       void main(){ vec3 p = position; vY = p.y;
         float pulse = sin(t*1.6); p.xz *= 1. + pulse*.08*(1.-p.y*.4); p.y *= 1. - pulse*.06;
@@ -464,7 +470,7 @@ function start() {
     g.setAttribute('aV', new THREE.Float32BufferAttribute(v, 1));
     const tent = new THREE.LineSegments(g, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { t: time, c: { value: C.pink } },
+      uniforms: { t: jt, c: { value: C.pink } },
       vertexShader: `uniform float t; attribute float aSeed, aV; varying float vV;
         void main(){ vec3 p = position; vV = aV;
           float pulse = sin(t*1.6); p.xz *= 1. + pulse*.08;
@@ -528,6 +534,55 @@ function start() {
   }
   const bottleLight = new THREE.PointLight('#ffe7c4', 14, 10, 1.6); bottleLight.position.copy(BOTTLE).add(new THREE.Vector3(0, 2.5, 2)); scene.add(bottleLight);
 
+
+  /* ---------- copos que flotan alrededor de la cámara (como los pétalos de la referencia) ---------- */
+  const FL = small ? 70 : 160;
+  const flakeG = new THREE.CircleGeometry(.16, 10); flakeG.scale(1, .62, 1);
+  const flakes = new THREE.InstancedMesh(flakeG, new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide, roughness: .4, emissive: '#3a1018', transparent: true, opacity: .92 }), FL);
+  const flakeCols = ['#ff8fab', '#ffb3c6', '#ffc2a8', '#ff9e7a', '#fff0f3', '#f7a1c4'];
+  const flakeData = [];
+  for (let i = 0; i < FL; i++) {
+    flakes.setColorAt(i, new THREE.Color(flakeCols[Math.floor(rnd() * flakeCols.length)]));
+    flakeData.push({ p: new THREE.Vector3((rnd() - .5) * 30, (rnd() - .5) * 18, (rnd() - .5) * 30), o: new THREE.Vector3(), r: new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6), sp: .2 + rnd() * .5, w: rnd() * 6, s: .6 + rnd() * 1.4 });
+  }
+  flakes.frustumCulled = false; scene.add(flakes);
+
+  /* ---------- burbujas que deja el cursor ---------- */
+  const BB = 260; const bPos = new Float32Array(BB * 3), bLife = new Float32Array(BB), bSize = new Float32Array(BB); const bVel = [];
+  for (let i = 0; i < BB; i++) { bPos[i * 3 + 1] = -999; bVel.push(new THREE.Vector3()); }
+  const bubG = new THREE.BufferGeometry();
+  bubG.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+  bubG.setAttribute('aLife', new THREE.BufferAttribute(bLife, 1));
+  bubG.setAttribute('aSize', new THREE.BufferAttribute(bSize, 1));
+  const bubbles = new THREE.Points(bubG, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { px: { value: renderer.getPixelRatio() } },
+    vertexShader: `uniform float px; attribute float aLife, aSize; varying float vL;
+      void main(){ vL = aLife; vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv; gl_PointSize = aSize*px*(110./-mv.z); }`,
+    fragmentShader: `varying float vL; void main(){ vec2 d = gl_PointCoord-.5; float r = length(d); if(r>.5) discard;
+      float a = (smoothstep(.5,.4,r) - smoothstep(.4,.15,r)*.8) + smoothstep(.16,.0,length(d-vec2(-.16,-.16)))*.9;
+      gl_FragColor = vec4(vec3(.95,1.,1.), a*min(vL*2.,1.)); }`
+  }));
+  bubbles.frustumCulled = false; scene.add(bubbles);
+  let bNext = 0;
+  function spawnBubble(at, spread, up) {
+    const i = bNext; bNext = (bNext + 1) % BB;
+    bPos[i * 3] = at.x + (Math.random() - .5) * spread; bPos[i * 3 + 1] = at.y + (Math.random() - .5) * spread; bPos[i * 3 + 2] = at.z + (Math.random() - .5) * spread;
+    bVel[i].set((Math.random() - .5) * .6, up + Math.random() * 1.2, (Math.random() - .5) * .6);
+    bLife[i] = 1; bSize[i] = .12 + Math.random() * .38;
+  }
+
+
+  /* ---------- pececitos que siguen al cursor (como las mariposas de la referencia) ---------- */
+  const SW = small ? 10 : 18;
+  const swG = new THREE.SphereGeometry(.09, 10, 8); swG.scale(2.3, .9, .5);
+  const swT = new THREE.ConeGeometry(.08, .16, 4); swT.rotateZ(Math.PI / 2); swT.translate(-.27, 0, 0); swT.scale(1, 1, .25);
+  const swarm = new THREE.InstancedMesh(mergeGeos([swG, swT]), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#5a1d00', roughness: .3 }), SW);
+  const swData = [];
+  for (let i = 0; i < SW; i++) { swarm.setColorAt(i, new THREE.Color(['#ff7a1a', '#ff9a3c', '#ffd166', '#ff8fab'][i % 4])); swData.push({ p: new THREE.Vector3(0, -6, 20), v: new THREE.Vector3(), ph: rnd() * 6.28, r: .5 + rnd() * 1.3, sp: .8 + rnd() * 1.2 }); }
+  swarm.frustumCulled = false; scene.add(swarm);
+  const swTarget = new THREE.Vector3(), swTmp = new THREE.Vector3(), swQ = new THREE.Quaternion(), swM = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0);
+
   /* ---------- recorrido de la cámara ---------- */
   const keys = Object.keys(ST);
   const posCurve = new THREE.CatmullRomCurve3(keys.map(k => new THREE.Vector3(...ST[k].pos)), false, 'centripetal');
@@ -552,10 +607,37 @@ function start() {
   addEventListener('scroll', readScroll, { passive: true });
   readScroll(); current = target;
 
-  const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
-  addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); });
+  const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2(), ndc = new THREE.Vector2(9, 9);
+  const raycaster = new THREE.Raycaster(); let hasPointer = false, moved = 0, burst = 0;
+  addEventListener('pointermove', e => {
+    mouse.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5);
+    const nx = e.clientX / innerWidth * 2 - 1, ny = -(e.clientY / innerHeight) * 2 + 1;
+    moved += Math.hypot(nx - ndc.x, ny - ndc.y) * 40; ndc.set(nx, ny); hasPointer = true;
+  });
+  addEventListener('pointerleave', () => { hasPointer = false; });
+  /* tocar los objetos: medusa → Hilo, almeja → Almacén, botella → email */
+  const hotspots = [
+    { obj: bell, href: 'hilo.html', label: 'Hilo' },
+    { obj: clam, href: 'almacen.html', label: 'Almacén' },
+    { obj: bottle, href: 'mailto:coarasapilar@gmail.com', label: 'Escribime' },
+  ];
+  let hot = null;
+  canvas.addEventListener('click', () => {
+    burst = 1;
+    if (hot) { if (hot.href.startsWith('mailto')) location.href = hot.href; else location.href = hot.href; }
+  });
+  const stationTint = [
+    { fog: '#2aa7bb', sun: '#fff1e2', accent: '#ffc9d6' },
+    { fog: '#2aa3bf', sun: '#fff1e2', accent: '#ffc2d1' },
+    { fog: '#4f7fc9', sun: '#f2c9ff', accent: '#e4b5ff' },
+    { fog: '#2c9888', sun: '#ffd79a', accent: '#ffd166' },
+    { fog: '#1d7a96', sun: '#e8f7ff', accent: '#ffc2d1' },
+  ].map(o => ({ fog: new THREE.Color(o.fog), sun: new THREE.Color(o.sun), accent: o.accent }));
+  const tintA = new THREE.Color(), tintB = new THREE.Color();
+  let lastAccent = '';
 
-  const lookAt = new THREE.Vector3(), tmpV = new THREE.Vector3();
+  const lookAt = new THREE.Vector3(), tmpV = new THREE.Vector3(), lookTmp = new THREE.Vector3();
+  const wrap = (v, c, h) => c - h + ((((v - c + h) % (2 * h)) + 2 * h) % (2 * h));
   const fogCol = new THREE.Color();
   const clock = new THREE.Clock();
   let lidOpen = 0;
@@ -581,31 +663,86 @@ function start() {
 
     /* agua: más oscura cuanto más profundo */
     const depth = Math.max(0, -camera.position.y);
-    const under = camera.position.y < surfaceHeight(camera.position.x, camera.position.z, t) ? 1 : 0;
+    const under = 1;
     const k = THREE.MathUtils.clamp(depth / 32, 0, 1);
-    fogCol.copy(C.shallow).lerp(C.deep, k * .8);
-    scene.fog.color.copy(under ? fogCol : C.skyLow);
-    scene.fog.density = under ? .028 + k * .012 : .004;
-    sky.material.uniforms.under.value = under;
+    /* cada apartado tiene su propia luz */
+    const sf = current * (N - 1), si = Math.min(Math.floor(sf), N - 2), st = THREE.MathUtils.smoothstep(sf - si, 0, 1);
+    fogCol.copy(stationTint[si].fog).lerp(stationTint[si + 1].fog, st).lerp(C.deep, k * .25);
+    scene.fog.color.copy(fogCol);
+    scene.fog.density = .026 + k * .01;
+    sky.material.uniforms.under.value = 1;
     sky.material.uniforms.water.value.copy(fogCol);
-    renderer.toneMappingExposure = under ? 1.05 - k * .2 : 1.05;
-    hemi.intensity = 1.4 - k * .6;
+    sun.color.copy(stationTint[si].sun).lerp(stationTint[si + 1].sun, st);
+    renderer.toneMappingExposure = 1.08 - k * .15;
+    hemi.intensity = 1.4 - k * .5;
+    const acc = (st < .5 ? stationTint[si] : stationTint[si + 1]).accent;
+    if (acc !== lastAccent) { root.style.setProperty('--accent', acc); lastAccent = acc; }
     rays.children.forEach((r, i) => { r.lookAt(tmpV.set(camera.position.x, r.position.y, camera.position.z)); r.rotation.z += Math.sin(t * .3 + r.userData.sway) * .0006; });
+
+    /* cursor en la escena */
+    raycaster.setFromCamera(ndc, camera);
+    const ray = hasPointer ? raycaster.ray : null;
+    let nowHot = null;
+    if (hasPointer) for (const h of hotspots) { if (raycaster.intersectObject(h.obj, true).length) { nowHot = h; break; } }
+    if (nowHot !== hot) { hot = nowHot; canvas.style.cursor = hot ? 'pointer' : ''; root.classList.toggle('cursor-hot', !!hot); const l = document.querySelector('.cursor__label'); if (l) l.textContent = hot ? hot.label : ''; }
+    const jHover = hot && hot.obj === bell ? 1 : 0;
+    jt.value += dt * (1 + jHover * 1.8);
+    /* burbujas al mover el cursor y al hacer clic */
+    if (ray) {
+      const at = tmpV.copy(ray.direction).multiplyScalar(7 + Math.random() * 3).add(ray.origin);
+      while (moved > 1) { spawnBubble(at, .3, .6); moved -= 1.6; }
+      if (burst) { for (let i = 0; i < 26; i++) spawnBubble(at, .9, 1.2); burst = 0; }
+    }
+    for (let i = 0; i < BB; i++) {
+      if (bLife[i] <= 0) continue;
+      bLife[i] -= dt * .45; bVel[i].y += dt * 1.4; bVel[i].x += Math.sin(t * 6 + i) * dt * .8;
+      bPos[i * 3] += bVel[i].x * dt; bPos[i * 3 + 1] += bVel[i].y * dt; bPos[i * 3 + 2] += bVel[i].z * dt;
+      if (bLife[i] <= 0) bPos[i * 3 + 1] = -999;
+    }
+    bubG.attributes.position.needsUpdate = true; bubG.attributes.aLife.needsUpdate = true; bubG.attributes.aSize.needsUpdate = true;
+    /* copos alrededor de la cámara */
+    const fwd = camera.getWorldDirection(tmpV).multiplyScalar(11).add(camera.position);
+    for (let i = 0; i < FL; i++) {
+      const f = flakeData[i];
+      f.p.y -= f.sp * dt; f.p.x += Math.sin(t * .5 + f.w) * dt * .25;
+      tmp.position.set(wrap(f.p.x, fwd.x, 15), wrap(f.p.y, fwd.y, 9), wrap(f.p.z, fwd.z, 15));
+      if (ray) { ray.closestPointToPoint(tmp.position, lookTmp); const dd = lookTmp.distanceTo(tmp.position);
+        if (dd < 2.2) f.o.add(lookTmp.sub(tmp.position).normalize().multiplyScalar(-(2.2 - dd) * .06)); }
+      f.o.multiplyScalar(.97); tmp.position.add(f.o);
+      tmp.rotation.set(f.r.x + t * .6 * f.sp, f.r.y + t * .4, f.r.z + Math.sin(t + f.w) * .6);
+      tmp.scale.setScalar(f.s); tmp.updateMatrix(); flakes.setMatrixAt(i, tmp.matrix);
+    }
+    flakes.instanceMatrix.needsUpdate = true;
+
+
+    /* pececitos: siguen el punto del cursor, o nadan delante de la cámara */
+    if (ray) swTarget.copy(ray.direction).multiplyScalar(8).add(ray.origin);
+    else camera.getWorldDirection(swTarget).multiplyScalar(9).add(camera.position).add(swTmp.set(Math.sin(t * .4) * 3, Math.cos(t * .3) * 1.5, 0));
+    for (let i = 0; i < SW; i++) {
+      const f = swData[i];
+      swTmp.set(Math.cos(t * f.sp + f.ph) * f.r, Math.sin(t * f.sp * 1.3 + f.ph) * f.r * .6, Math.sin(t * f.sp + f.ph) * f.r).add(swTarget).sub(f.p);
+      f.v.addScaledVector(swTmp, dt * 2.2).multiplyScalar(.95);
+      f.p.addScaledVector(f.v, dt * 2);
+      const len = f.v.length();
+      if (len > .001) { swTmp.copy(f.v).normalize(); swM.lookAt(new THREE.Vector3(), swTmp, UP); swQ.setFromRotationMatrix(swM); swQ.multiply(new THREE.Quaternion().setFromAxisAngle(UP, Math.PI / 2)); }
+      tmp.position.copy(f.p); tmp.quaternion.copy(swQ); tmp.rotateY(Math.sin(t * 14 + f.ph) * .25); tmp.scale.setScalar(1); tmp.updateMatrix(); swarm.setMatrixAt(i, tmp.matrix);
+    }
+    swarm.instanceMatrix.needsUpdate = true;
 
     /* medusa */
     jelly.position.y = JELLY.y + Math.sin(t * .8) * .6;
     jelly.rotation.y = t * .1;
     babies.forEach(b => { const o = b.userData.o; b.position.set(o.x + Math.sin(t * .3 + b.userData.w) * 1.5, o.y + Math.sin(t * .9 + b.userData.w) * 1.2, o.z); });
     /* almeja: se abre al llegar */
-    const near = 1 - THREE.MathUtils.clamp(Math.abs(current * (N - 1) - 3) * 1.6, 0, 1);
+    const near = Math.max(1 - THREE.MathUtils.clamp(Math.abs(current * (N - 1) - 3) * 1.6, 0, 1), hot && hot.obj === clam ? 1.25 : 0);
     lidOpen += (near - lidOpen) * Math.min(1, dt * 2);
     lid.rotation.x = -(.06 + lidOpen * .85);
     pearl.position.y = .45 + lidOpen * .25 + Math.sin(t * 1.3) * .05;
     pearlLight.intensity = 10 + lidOpen * 40;
     /* botella: balanceo suave */
-    bottle.rotation.x = Math.sin(t * .6) * .05;
+    bottle.rotation.x = Math.sin(t * .6) * .05 + (hot && hot.obj === bottle ? Math.sin(t * 9) * .06 : 0);
 
-    fishes.forEach(f => f.userData.update(t));
+    fishes.forEach(f => f.userData.update(t, ray));
 
     ui.update(current * (N - 1), depth, under);
     renderer.render(scene, camera);
@@ -638,6 +775,7 @@ function setupUI(N, goTo) {
     if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goTo(Math.round(cur) - 1); }
   });
   setupPanels();
+  setupCursor();
   let lastOn = -1;
   return {
     update(s, depth, under) {
@@ -654,11 +792,27 @@ function setupUI(N, goTo) {
         lastOn = on; stations[on]?.classList.add('drawn');
         if (pill) pill.textContent = stations[on]?.dataset.name || '';
       }
-      document.documentElement.classList.toggle('above', !under);
       if (meter) meter.textContent = under ? '−' + depth.toFixed(1).replace('.', ',') + ' m' : 'superficie';
       prev?.toggleAttribute('disabled', s < .3); next?.toggleAttribute('disabled', s > N - 1.3);
     }
   };
+}
+
+
+/* cursor: un aro que sigue al mouse con retraso y crece sobre los enlaces */
+function setupCursor() {
+  const el = document.querySelector('.cursor'); if (!el || matchMedia('(hover: none)').matches) return;
+  const ring = el.querySelector('.cursor__ring'), dot = el.querySelector('.cursor__dot'), label = el.querySelector('.cursor__label');
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+  addEventListener('pointerdown', () => root.classList.add('cursor-down'));
+  addEventListener('pointerup', () => root.classList.remove('cursor-down'));
+  document.addEventListener('pointerover', e => { root.classList.toggle('cursor-link', !!e.target.closest('a,button')); });
+  (function loop() {
+    rx += (x - rx) * .16; ry += (y - ry) * .16;
+    ring.style.translate = rx + 'px ' + ry + 'px'; label.style.translate = rx + 'px ' + ry + 'px'; dot.style.translate = x + 'px ' + y + 'px';
+    requestAnimationFrame(loop);
+  })();
 }
 
 function setupPanels() {
