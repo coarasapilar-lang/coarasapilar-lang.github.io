@@ -10,31 +10,41 @@
 <link rel="alternate" hreflang="es" href="https://coarasapilar-lang.github.io/hilo.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/mar.css">
 </head>
-<body>
+<body class="case" data-scene="hilo">
+<canvas id="mar" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span><span class="cursor__label"></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-title" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="ga"/><stop offset=".45" class="gb"/><stop offset=".6" class="gc"/><stop offset="1" class="ga"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-600 0; 600 0; -600 0" dur="11s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="top__name" href="index.html">Pilar Coarasa Díaz</a>
-  <nav aria-label="Main">
-    <a class="navlink hide-sm" href="index.html#perfil">Profile</a>
-    <a class="navlink hide-sm" href="index.html#cv">CV</a>
-    <a class="navlink" href="index.html#hilo">Work</a>
-    <a class="navlink hide-sm" href="index.html#contacto">Contact</a>
-    <span class="lang"><a href="../hilo.html" hreflang="es" lang="es">ES</a><span aria-current="true">EN</span></span>
+  <p class="top__left hide-sm">Looking for my first UX/UI role <span>· Barcelona</span></p>
+  <a class="top__mid" href="index.html">Pilar Coarasa <i class="hide-sm">✻</i> <span class="hide-sm">UX/UI Designer</span></a>
+  <nav class="top__right" aria-label="Main">
+    <a href="index.html#sobre">about</a><i aria-hidden="true">✻</i>
+    <a href="index.html#trabajos">work</a><i aria-hidden="true">✻</i>
+    <a href="index.html#contacto">contact</a><i aria-hidden="true">✻</i>
+    <span class="lang"><a href="../hilo.html" hreflang="es" lang="es">ES</a> / <b aria-current="true">EN</b></span>
   </nav>
 </header>
 
 <main id="main">
-<section class="case-hero" style="padding-bottom:0">
+<section class="case-hero">
   <div class="wrap">
-    <a class="back" href="index.html#hilo">← Back to projects</a>
+    <a class="back" href="index.html#trabajos">← Back to projects</a>
     <div class="case-intro">
       <div>
         <p class="eyebrow">Case study</p>
-        <h1>Hilo</h1>
+        <h1 class="case-title"><span class="visually-hidden">Hilo</span><svg class="script" viewBox="0 0 1600 460" aria-hidden="true"><text x="40" y="330"><tspan class="cap">H</tspan><tspan class="low" dx="-40">ilo</tspan></text></svg></h1>
         <div class="tags">
           <span class="tag">Design Research</span><span class="tag">UX/UI Mobile</span><span class="tag">Design System</span><span class="tag">Health Tech</span>
         </div>
@@ -50,8 +60,6 @@
     </div>
 
     <div class="case-board">
-      <span class="tape tape--tl" aria-hidden="true"></span>
-      <span class="tape tape--tr" aria-hidden="true"></span>
       <img src="../assets/img/hilo/hero-1.jpg" alt="Hilo: voice symptom logging">
       <img src="../assets/img/hilo/hero-2.jpg" alt="Hilo: visit summary">
       <img src="../assets/img/hilo/hero-3.jpg" alt="Hilo: doctor view with patients who need attention">
@@ -60,8 +68,7 @@
 </section>
 
 <div class="wrap">
-<article class="sheet case-paper">
-  <span class="tape tape--top tape--pink" aria-hidden="true"></span>
+<article class="case-paper">
 
     <div class="case-block reveal">
       <div class="side"><div class="n">01</div><div class="lbl">Context</div></div>
@@ -172,7 +179,7 @@
 </article>
 </div>
 <div class="next-case">
-  <a class="back" href="index.html#hilo" style="margin:0">← Back to projects</a>
+  <a class="back" href="index.html#trabajos">← Back to projects</a>
   <a class="next" href="almacen.html">Next: Almacén CT &amp; Cía →</a>
 </div>
 </main>
@@ -182,5 +189,6 @@
     <span>Barcelona — designed and coded by hand</span>
 </footer>
 <script src="../assets/js/site.js"></script>
+<script type="module" src="../assets/js/mar.js"></script>
 </body>
 </html>

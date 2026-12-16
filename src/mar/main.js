@@ -8,6 +8,7 @@ const root = document.documentElement;
 const canvas = document.querySelector('#mar');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)').matches;
+const EN = document.documentElement.lang === 'en';
 
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
@@ -589,11 +590,16 @@ function start() {
   const lookCurve = new THREE.CatmullRomCurve3(keys.map(k => new THREE.Vector3(...ST[k].look)), false, 'centripetal');
   const N = keys.length;
 
-  const ui = setupUI(N, (i) => goTo(i));
+  const caseScene = document.body.dataset.scene; // páginas de proyecto: la escena queda de fondo
+  const caseIdx = caseScene ? keys.indexOf(caseScene) : -1;
+  let ui;
+  if (caseScene) { ui = { update() {} }; setupCursor(); setTimeout(() => document.body.classList.add('drawn'), 500); }
+  else ui = setupUI(N, (i) => goTo(i));
   let target = 0, current = 0;
   function readScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? scrollY / max : 0;
+    if (caseIdx >= 0) { target = (caseIdx - .12 + p * .3) / (N - 1); return; }
     const s = p * (N - 1), i = Math.min(Math.floor(s), N - 2), t = s - i;
     /* cada parada se queda quieta un rato antes de seguir bajando */
     const tt = THREE.MathUtils.smoothstep(THREE.MathUtils.clamp((t - .18) / .64, 0, 1), 0, 1);
@@ -606,6 +612,13 @@ function start() {
   }
   addEventListener('scroll', readScroll, { passive: true });
   readScroll(); current = target;
+  /* llegar desde otra página: index.html#sobre abre el panel, #trabajos va a esa parada */
+  if (!caseScene && location.hash) {
+    const id = location.hash.slice(1);
+    if (id === 'sobre') setTimeout(() => document.querySelector('[data-panel="sobre"]')?.click(), 600);
+    else { const st = [...document.querySelectorAll('.station')].findIndex(el => el.id === id);
+      if (st > 0) { const max = document.documentElement.scrollHeight - innerHeight; scrollTo(0, st / (N - 1) * max); readScroll(); current = target; } }
+  }
 
   const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2(), ndc = new THREE.Vector2(9, 9);
   const raycaster = new THREE.Raycaster(); let hasPointer = false, moved = 0, burst = 0;
@@ -619,7 +632,7 @@ function start() {
   const hotspots = [
     { obj: bell, href: 'hilo.html', label: 'Hilo' },
     { obj: clam, href: 'almacen.html', label: 'Almacén' },
-    { obj: bottle, href: 'mailto:coarasapilar@gmail.com', label: 'Escribime' },
+    { obj: bottle, href: 'mailto:coarasapilar@gmail.com', label: EN ? 'Write to me' : 'Escribime' },
   ];
   let hot = null;
   canvas.addEventListener('click', () => {
@@ -792,7 +805,7 @@ function setupUI(N, goTo) {
         lastOn = on; stations[on]?.classList.add('drawn');
         if (pill) pill.textContent = stations[on]?.dataset.name || '';
       }
-      if (meter) meter.textContent = under ? '−' + depth.toFixed(1).replace('.', ',') + ' m' : 'superficie';
+      if (meter) meter.textContent = '−' + (EN ? depth.toFixed(1) : depth.toFixed(1).replace('.', ',')) + ' m';
       prev?.toggleAttribute('disabled', s < .3); next?.toggleAttribute('disabled', s > N - 1.3);
     }
   };
@@ -804,7 +817,8 @@ function setupCursor() {
   const el = document.querySelector('.cursor'); if (!el || matchMedia('(hover: none)').matches) return;
   const ring = el.querySelector('.cursor__ring'), dot = el.querySelector('.cursor__dot'), label = el.querySelector('.cursor__label');
   let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; root.classList.add('cursor-on'); });
+  document.addEventListener('pointerleave', () => root.classList.remove('cursor-on'));
   addEventListener('pointerdown', () => root.classList.add('cursor-down'));
   addEventListener('pointerup', () => root.classList.remove('cursor-down'));
   document.addEventListener('pointerover', e => { root.classList.toggle('cursor-link', !!e.target.closest('a,button')); });
@@ -827,6 +841,7 @@ function closePanels() {
   document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); });
 }
 function setupStaticUI() {
+  document.body.classList.add('drawn');
   document.querySelectorAll('.station').forEach(s => s.classList.add('drawn', 'live'));
   setupPanels();
   document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
