@@ -3,7 +3,7 @@
   --ink:#2a2318; --ink-2:#5b5244; --paper:#f4efe2; --grid:rgba(60,150,150,.28); --grid-2:rgba(60,150,150,.5);
   --mustard:#d9a321; --mustard-2:#b8851a; --mustard-3:#f0c24a;
   --olive:#a39a3c; --red:#d34a33; --lilac:#b9a3d6; --navy:#2f4f86; --blue:#a9c2e6; --yellow:#efe39a; --cream:#efe6d2;
-  --serif:'Instrument Serif', Georgia, serif; --type:'Courier Prime', ui-monospace, monospace; --sans:'Inter', system-ui, sans-serif; --hand:'Nothing You Could Do', cursive;
+  --serif:'Newsreader', Georgia, serif; --type:'Montserrat', system-ui, sans-serif; --sans:'Inter', system-ui, sans-serif; --hand:'La Belle Aurore', cursive;
   --pad:clamp(18px,4vw,56px);
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -136,7 +136,7 @@ a.folder:hover .folder__tab{filter:brightness(1.06)}
 .idcard__fields{margin:0;display:grid;gap:12px}
 .idcard__fields div{display:flex;align-items:baseline;gap:8px}
 .idcard__fields dt{font-family:var(--type);font-size:.72rem;text-transform:uppercase;white-space:nowrap}
-.idcard__fields dd{margin:0;flex:1;font-family:var(--hand);font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.1;color:#1f2a44;border-bottom:1px solid #2a2318;padding:0 4px 2px}
+.idcard__fields dd{margin:0;flex:1;font-family:var(--hand);font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.1;color:#1f2a44;padding:0 4px 2px}
 .idcard__photo{position:relative;margin:0;align-self:center}
 .idcard__photo img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 .idcard__photo::before,.idcard__photo::after{content:"";position:absolute;width:18px;height:18px;border:1.5px solid var(--ink)}
@@ -197,7 +197,7 @@ a.folder:hover .folder__tab{filter:brightness(1.06)}
   background-image:linear-gradient(transparent 62px, rgba(211,74,51,.55) 62px, rgba(211,74,51,.55) 63.5px, transparent 63.5px), repeating-linear-gradient(transparent 0 31px, rgba(60,120,170,.18) 31px 32px);
   animation:card-in 1s cubic-bezier(.2,.8,.2,1) both .3s}
 .contact-card__q{margin:0 0 18px;font-family:var(--serif);font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;letter-spacing:-.02em}
-.contact-card__mail{display:inline-block;margin-bottom:30px;font-family:var(--hand);font-size:clamp(1.3rem,3vw,2rem);color:#1f2a44;border-bottom:1.5px solid currentColor}
+.contact-card__mail{display:inline-block;margin-bottom:30px;font-family:var(--hand);font-size:clamp(1.3rem,3vw,2rem);color:#1f2a44}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1200px;margin:0 auto;padding:0 var(--pad) 30px;font-family:var(--type);font-size:.76rem;color:var(--ink-2)}
 
 /* ---------- móvil ---------- */
@@ -334,3 +334,11 @@ ul.clean li::before{content:"✻";position:absolute;left:0;top:0;color:var(--red
 .work--blue .work__papers img{aspect-ratio:auto;object-fit:contain;width:clamp(90px,11vw,140px)}
 .case-board img{width:22%}
 @media (max-width:820px){.case-board img{width:30%}}
+
+/* letra manuscrita un poco más grande (La Belle Aurore es más chica) */
+.idcard__fields dd{font-size:clamp(1.15rem,2vw,1.5rem)}
+.contact-card__mail{font-size:clamp(1.5rem,3.4vw,2.4rem)}
+.meta-row .v{font-size:1.35rem}
+.quote p,.persona .q{font-size:1.35rem;line-height:1.3}
+.idt .w{font-size:1.25rem}
+figcaption{font-size:1.3rem}
