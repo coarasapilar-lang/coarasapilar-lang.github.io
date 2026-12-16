@@ -1,6 +1,6 @@
 /* Portfolio de Pilar Coarasa · el fichero */
 :root{
-  --tex:url(../img/paper.webp); --tex-size:720px;
+  --tex:url(../img/paper-cream.webp); --tex-size:1000px;
   --ink:#2a2318; --ink-2:#5b5244; --paper:#f4efe2; --grid:rgba(60,150,150,.28); --grid-2:rgba(60,150,150,.5);
   --mustard:#d9a321; --mustard-2:#b8851a; --mustard-3:#f0c24a;
   --olive:#a39a3c; --red:#d34a33; --lilac:#b9a3d6; --navy:#2f4f86; --blue:#a9c2e6; --yellow:#efe39a; --cream:#efe6d2;
@@ -361,3 +361,8 @@ figcaption{font-size:1.3rem}
 /* bordes gastados de las carpetas */
 .folder,.work__body{box-shadow:0 -6px 16px -6px rgba(40,25,5,.45), inset 0 1px 0 rgba(255,245,225,.35), inset 0 0 0 1px rgba(255,240,215,.12), inset 0 3px 6px -2px rgba(255,240,215,.25)}
 .folder__tab::before,.folder__tab::after{background-blend-mode:soft-light}
+/* cada papel con la textura del papel real de su color en la referencia */
+.folder--red,.sheet[data-color="red"],.dw:nth-child(4n){--tex:url(../img/paper-red.webp)}
+.folder--lilac,.sheet[data-color="lilac"],.work--blue,body.case[data-color="blue"] .case-bar,body.case[data-color="blue"] .quote{--tex:url(../img/paper-blue.webp)}
+.folder--navy{--tex:url(../img/paper-navy.webp)}
+.dw:nth-child(3n){--tex:url(../img/paper-navy.webp)}
