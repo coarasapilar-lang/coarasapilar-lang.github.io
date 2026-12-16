@@ -8,136 +8,85 @@
 <meta property="og:title" content="Pilar Coarasa Díaz — UX/UI Designer">
 <meta property="og:description" content="UX/UI designer who turns research with people into clear, useful digital products.">
 <meta property="og:image" content="https://coarasapilar-lang.github.io/assets/img/hilo/hero-2.jpg">
-<meta name="theme-color" content="#5fb7bf">
+<meta name="theme-color" content="#d9a321">
 <link rel="alternate" hreflang="en" href="https://coarasapilar-lang.github.io/en/">
 <link rel="alternate" hreflang="es" href="https://coarasapilar-lang.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/mar.css">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/fichero.css">
 </head>
-<body>
-<a class="skip" href="#viaje">Skip to content</a>
-<canvas id="mar" aria-hidden="true"></canvas>
-<div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span><span class="cursor__label"></span></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="g-name" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ff5d7e"/><stop offset=".28" stop-color="#ffb3c4"/><stop offset=".42" stop-color="#fff4f6"/>
-      <stop offset=".55" stop-color="#ff8fa8"/><stop offset=".8" stop-color="#ffd1dc"/><stop offset="1" stop-color="#ff6f91"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="-500 0; 500 0; -500 0" dur="9s" repeatCount="indefinite"/>
-    </linearGradient>
-    <linearGradient id="g-title" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" class="ga"/><stop offset=".45" class="gb"/><stop offset=".6" class="gc"/><stop offset="1" class="ga"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="-600 0; 600 0; -600 0" dur="11s" repeatCount="indefinite"/>
-    </linearGradient>
-  </defs>
-</svg>
+<body class="home">
+<a class="skip" href="#fichas">Skip to content</a>
 
-<div class="loader" aria-hidden="true">
-  <svg class="loader__wave" viewBox="0 0 40 12"><path d="M1 6 Q 6 0 11 6 T 21 6 T 31 6 T 39 6"/></svg>
-  <span>loading</span>
+<!-- ============ 1 · el fichero ============ -->
+<div class="wall" aria-hidden="true">
+  <div class="wall__grid"></div>
 </div>
 
-<header class="top">
-  <p class="top__left hide-sm">Looking for my first UX/UI role <span>· Barcelona</span></p>
-  <a class="top__mid" href="#" data-go="0">Pilar Coarasa <i class="hide-sm">✻</i> <span class="hide-sm">UX/UI Designer</span></a>
-  <nav class="top__right" aria-label="Main">
-    <a href="#sobre" data-panel="sobre">about</a><i aria-hidden="true">✻</i>
-    <a href="#trabajos" data-go="2">work</a><i aria-hidden="true">✻</i>
-    <a href="#contacto" data-go="4">contact</a><i aria-hidden="true">✻</i>
+<!-- ============ 2 · el cajón abierto con las fichas ============ -->
+<main id="fichas" class="drawer">
+  <header class="drawer__head">
+    <h1 class="name"><span class="name__line">Pilar Coarasa Díaz</span></h1>
+    <p class="role">UX/UI Designer <i>✻</i> Barcelona</p>
     <span class="lang"><a href="../index.html" hreflang="es" lang="es">ES</a> / <b aria-current="true">EN</b></span>
+  </header>
+
+  <nav class="folders" aria-label="Sections">
+    <a class="folder folder--olive" href="#perfil" data-open="perfil" style="--i:0;--tab:6%"><span class="folder__tab">Profile</span></a>
+    <a class="folder folder--red" href="#trabajos" data-open="trabajos" style="--i:1;--tab:34%"><span class="folder__tab">Work</span></a>
+    <a class="folder folder--lilac" href="#contacto" data-open="contacto" style="--i:2;--tab:62%"><span class="folder__tab">Contact</span></a>
+    <div class="folder folder--navy" style="--i:3" aria-hidden="true"></div>
   </nav>
-</header>
-
-<main id="viaje" class="stations">
-
-  <section class="station station--intro" data-name="Start">
-    <h1 class="visually-hidden">Pilar Coarasa Díaz — UX/UI Designer</h1>
-    <svg class="script script--name" viewBox="0 0 1600 420" aria-hidden="true"><text x="800" y="300" text-anchor="middle"><tspan class="cap">P</tspan><tspan class="low" dx="-18">ilar</tspan><tspan class="low"> </tspan><tspan class="cap" dx="10">C</tspan><tspan class="low" dx="-30">oarasa</tspan></text></svg>
-    <p class="intro__sub">UX/UI Designer <i>✻</i> Barcelona</p>
-    <a class="paren" href="#perfil" data-go="1">start diving</a>
-  </section>
-
-  <section class="station station--perfil" id="perfil" data-name="Profile">
-    <div class="perfil">
-      <p class="kicker">Profile</p>
-      <h2 class="statement">UX/UI designer who turns <em>research with people</em> into <em>clear, useful</em> digital products.</h2>
-      <p class="sub">Barcelona · Featured case: <b>Hilo</b>, a health app for chronic patients</p>
-      <div class="links">
-        <a class="pill pill--solid" href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Download CV (ES) ↓</a>
-        <a class="pill" href="mailto:coarasapilar@gmail.com">Email</a>
-        <a class="pill" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="paren" href="#sobre" data-panel="sobre">about me and full CV</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="station station--work" id="trabajos" data-name="01 · Hilo">
-    <p class="kicker kicker--top">Work · 01 / 02</p>
-    <svg class="script script--title" viewBox="0 0 1600 460" aria-hidden="true"><text x="800" y="330" text-anchor="middle"><tspan class="cap">H</tspan><tspan class="low" dx="-40">ilo</tspan></text></svg>
-    <h2 class="visually-hidden">Hilo</h2>
-    <div class="work__info">
-      <p class="work__meta">Master's final project · 2026</p>
-      <p>Clinical continuity for chronic patients. End-to-end UX/UI design of an app that connects patients with their doctor between visits.</p>
-      <a class="paren" href="hilo.html">see project</a>
-    </div>
-    <a class="card" href="hilo.html" aria-label="See the Hilo case"><img src="../assets/img/hilo/hero-2.jpg" alt="Hilo: visit summary"></a>
-  </section>
-
-  <section class="station station--work station--right" id="almacen" data-name="02 · Almacén">
-    <p class="kicker kicker--top">Work · 02 / 02</p>
-    <svg class="script script--title" viewBox="0 0 1600 460" aria-hidden="true"><text x="800" y="330" text-anchor="middle"><tspan class="cap">A</tspan><tspan class="low" dx="-40">lmacén</tspan></text></svg>
-    <h2 class="visually-hidden">Almacén CT &amp; Cía</h2>
-    <div class="work__info">
-      <p class="work__meta">Almacén CT &amp; Cía · Website redesign · Restaurant</p>
-      <p>Website redesign for a family-run countryside restaurant, set in an old general store from 1885.</p>
-      <a class="paren" href="almacen.html">see project</a>
-    </div>
-    <a class="card" href="almacen.html" aria-label="See the Almacén CT &amp; Cía case"><img src="../assets/img/almacen/fachada-noche.webp" alt="El Almacén's façade lit up at night, with striped awnings and tables on the sidewalk"></a>
-  </section>
-
-  <section class="station station--contact" id="contacto" data-name="Contact">
-    <p class="kicker">Contact · a message in a bottle</p>
-    <h2 class="contact__title">Shall we design something together?</h2>
-    <a class="contact__mail" href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com</a>
-    <div class="links">
-      <a class="pill" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="pill" href="mailto:coarasapilar@gmail.com">Email ↗</a>
-      <a class="pill pill--solid" href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>CV (ES) ↓</a>
-    </div>
-    <footer class="foot"><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — designed and coded by hand</span></footer>
-  </section>
 </main>
 
-<div class="scroller" aria-hidden="true"></div>
+<!-- ============ 3 · apartados sobre papel cuadriculado ============ -->
+<section class="sheet" id="perfil" data-color="olive" aria-labelledby="perfil-t" hidden>
+  <div class="sheet__bar">
+    <a class="back" href="#" data-close>← Back to the files</a>
+    <h2 class="sheet__title" id="perfil-t">Profile</h2>
+  </div>
+  <div class="sheet__body">
+    <div class="perfil-top">
+      <article class="idcard" aria-label="ID card">
+        <div class="idcard__left">
+          <p class="idcard__brand">Pilar Coarasa Díaz</p>
+          <p class="idcard__intro">UX/UI designer who turns research with people into clear, useful digital products.</p>
+          <dl class="idcard__fields">
+            <div><dt>Name:</dt><dd>Pilar Coarasa Díaz</dd></div>
+            <div><dt>Profession:</dt><dd>UX/UI Designer</dd></div>
+            <div><dt>Based in:</dt><dd>Barcelona</dd></div>
+            <div><dt>Education:</dt><dd>Master's in UX/UI Design · NEOLAND</dd></div>
+            <div><dt>Languages:</dt><dd>Spanish (native) · English C1</dd></div>
+          </dl>
+        </div>
+        <figure class="idcard__photo">
+          <img src="../assets/img/me/pilar-a-bn.webp" alt="Portrait of Pilar Coarasa Díaz" width="900" height="1125">
+        </figure>
+        <svg class="idcard__stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="st-c" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <path d="M60 4 L100 20 L116 60 L100 100 L60 116 L20 100 L4 60 L20 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text><textPath href="#st-c" startOffset="0">UX/UI DESIGNER · BARCELONA · 2026 ·</textPath></text>
+          <text x="60" y="68" text-anchor="middle" class="st-mono">PCD</text>
+        </svg>
+      </article>
+      <div class="perfil-links">
+        <a class="tag-btn tag-btn--solid" href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Download CV ↓</a>
+        <a class="tag-btn" href="mailto:coarasapilar@gmail.com">Email</a>
+        <a class="tag-btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
 
-<div class="hud" aria-hidden="true">
-  <p class="depth">depth <b>surface</b></p>
-</div>
-<button class="arrow arrow--prev" type="button" aria-label="Previous section"><svg viewBox="0 0 50 50"><path d="M48.2 25.0L48.1 25.4L47.9 25.8L47.6 26.2L47.2 26.6L46.7 26.9L46.1 27.2L45.5 27.5L45.0 27.8L44.5 28.1L44.0 28.4L43.7 28.6L43.4 28.9L43.3 29.2L43.3 29.6L43.4 29.9L43.7 30.4L44.0 30.8L44.3 31.3L44.7 31.8L45.1 32.3L45.4 32.8L45.7 33.4L45.9 33.9L46.0 34.4L46.0 34.8L45.8 35.2L45.6 35.5L45.2 35.7L44.7 35.9L44.1 36.0L43.5 36.1L42.9 36.2L42.2 36.2L41.6 36.2L41.0 36.2L40.5 36.3L40.1 36.4L39.8 36.6L39.6 36.8L39.5 37.2L39.5 37.6L39.5 38.1L39.6 38.6L39.7 39.2L39.8 39.8L40.0 40.5L40.0 41.1L40.0 41.7L40.0 42.2L39.8 42.7L39.6 43.0L39.3 43.3L38.9 43.4L38.4 43.4L37.9 43.4L37.3 43.2L36.7 43.0L36.1 42.7L35.5 42.5L35.0 42.2L34.4 42.0L34.0 41.9L33.6 41.8L33.2 41.9L33.0 42.1L32.7 42.3L32.5 42.7L32.4 43.2L32.2 43.8L32.1 44.4L31.9 45.0L31.7 45.6L31.5 46.2L31.2 46.7L30.9 47.1L30.6 47.4L30.2 47.6L29.8 47.6L29.4 47.6L28.9 47.3L28.5 47.0L28.0 46.6L27.6 46.1L27.2 45.7L26.8 45.2L26.4 44.7L26.0 44.3L25.7 44.0L25.3 43.9L25.0 43.8L24.7 43.9L24.3 44.0L24.0 44.3L23.6 44.7L23.2 45.2L22.8 45.7L22.4 46.1L22.0 46.6L21.5 47.0L21.1 47.3L20.6 47.6L20.2 47.6L19.8 47.6L19.4 47.4L19.1 47.1L18.8 46.7L18.5 46.2L18.3 45.6L18.1 45.0L17.9 44.4L17.8 43.8L17.6 43.2L17.5 42.7L17.3 42.3L17.0 42.1L16.8 41.9L16.4 41.8L16.0 41.9L15.6 42.0L15.1 42.2L14.5 42.5L13.9 42.7L13.3 43.0L12.7 43.2L12.1 43.4L11.6 43.4L11.1 43.4L10.7 43.3L10.4 43.0L10.2 42.7L10.0 42.2L10.0 41.7L10.0 41.1L10.0 40.5L10.2 39.8L10.3 39.2L10.4 38.6L10.5 38.1L10.5 37.6L10.5 37.2L10.4 36.8L10.2 36.6L9.9 36.4L9.5 36.3L9.0 36.2L8.4 36.2L7.8 36.2L7.1 36.2L6.5 36.1L5.9 36.0L5.3 35.9L4.8 35.7L4.4 35.5L4.2 35.2L4.0 34.8L4.0 34.4L4.1 33.9L4.3 33.4L4.6 32.8L4.9 32.3L5.3 31.8L5.7 31.3L6.0 30.8L6.3 30.4L6.6 29.9L6.7 29.6L6.7 29.2L6.6 28.9L6.3 28.6L6.0 28.4L5.5 28.1L5.0 27.8L4.5 27.5L3.9 27.2L3.3 26.9L2.8 26.6L2.4 26.2L2.1 25.8L1.9 25.4L1.8 25.0L1.9 24.6L2.1 24.2L2.4 23.8L2.8 23.4L3.3 23.1L3.9 22.8L4.5 22.5L5.0 22.2L5.5 21.9L6.0 21.6L6.3 21.4L6.6 21.1L6.7 20.8L6.7 20.4L6.6 20.1L6.3 19.6L6.0 19.2L5.7 18.7L5.3 18.2L4.9 17.7L4.6 17.2L4.3 16.6L4.1 16.1L4.0 15.6L4.0 15.2L4.2 14.8L4.4 14.5L4.8 14.3L5.3 14.1L5.9 14.0L6.5 13.9L7.1 13.8L7.8 13.8L8.4 13.8L9.0 13.8L9.5 13.7L9.9 13.6L10.2 13.4L10.4 13.2L10.5 12.8L10.5 12.4L10.5 11.9L10.4 11.4L10.3 10.8L10.2 10.2L10.0 9.5L10.0 8.9L10.0 8.3L10.0 7.8L10.2 7.3L10.4 7.0L10.7 6.7L11.1 6.6L11.6 6.6L12.1 6.6L12.7 6.8L13.3 7.0L13.9 7.3L14.5 7.5L15.0 7.8L15.6 8.0L16.0 8.1L16.4 8.2L16.8 8.1L17.0 7.9L17.3 7.7L17.5 7.3L17.6 6.8L17.8 6.2L17.9 5.6L18.1 5.0L18.3 4.4L18.5 3.8L18.8 3.3L19.1 2.9L19.4 2.6L19.8 2.4L20.2 2.4L20.6 2.4L21.1 2.7L21.5 3.0L22.0 3.4L22.4 3.9L22.8 4.3L23.2 4.8L23.6 5.3L24.0 5.7L24.3 6.0L24.7 6.1L25.0 6.2L25.3 6.1L25.7 6.0L26.0 5.7L26.4 5.3L26.8 4.8L27.2 4.3L27.6 3.9L28.0 3.4L28.5 3.0L28.9 2.7L29.4 2.4L29.8 2.4L30.2 2.4L30.6 2.6L30.9 2.9L31.2 3.3L31.5 3.8L31.7 4.4L31.9 5.0L32.1 5.6L32.2 6.2L32.4 6.8L32.5 7.3L32.7 7.7L33.0 7.9L33.2 8.1L33.6 8.2L34.0 8.1L34.4 8.0L35.0 7.8L35.5 7.5L36.1 7.3L36.7 7.0L37.3 6.8L37.9 6.6L38.4 6.6L38.9 6.6L39.3 6.7L39.6 7.0L39.8 7.3L40.0 7.8L40.0 8.3L40.0 8.9L40.0 9.5L39.8 10.2L39.7 10.8L39.6 11.4L39.5 11.9L39.5 12.4L39.5 12.8L39.6 13.2L39.8 13.4L40.1 13.6L40.5 13.7L41.0 13.8L41.6 13.8L42.2 13.8L42.9 13.8L43.5 13.9L44.1 13.9L44.7 14.1L45.2 14.3L45.6 14.5L45.8 14.8L46.0 15.2L46.0 15.6L45.9 16.1L45.7 16.6L45.4 17.2L45.1 17.7L44.7 18.2L44.3 18.7L44.0 19.2L43.7 19.6L43.4 20.1L43.3 20.4L43.3 20.8L43.4 21.1L43.7 21.4L44.0 21.6L44.5 21.9L45.0 22.2L45.5 22.5L46.1 22.8L46.7 23.1L47.2 23.4L47.6 23.8L47.9 24.2L48.1 24.6L48.2 25.0Z"/></svg><i>‹</i></button>
-<button class="arrow arrow--next" type="button" aria-label="Next section"><svg viewBox="0 0 50 50"><path d="M48.2 25.0L48.1 25.4L47.9 25.8L47.6 26.2L47.2 26.6L46.7 26.9L46.1 27.2L45.5 27.5L45.0 27.8L44.5 28.1L44.0 28.4L43.7 28.6L43.4 28.9L43.3 29.2L43.3 29.6L43.4 29.9L43.7 30.4L44.0 30.8L44.3 31.3L44.7 31.8L45.1 32.3L45.4 32.8L45.7 33.4L45.9 33.9L46.0 34.4L46.0 34.8L45.8 35.2L45.6 35.5L45.2 35.7L44.7 35.9L44.1 36.0L43.5 36.1L42.9 36.2L42.2 36.2L41.6 36.2L41.0 36.2L40.5 36.3L40.1 36.4L39.8 36.6L39.6 36.8L39.5 37.2L39.5 37.6L39.5 38.1L39.6 38.6L39.7 39.2L39.8 39.8L40.0 40.5L40.0 41.1L40.0 41.7L40.0 42.2L39.8 42.7L39.6 43.0L39.3 43.3L38.9 43.4L38.4 43.4L37.9 43.4L37.3 43.2L36.7 43.0L36.1 42.7L35.5 42.5L35.0 42.2L34.4 42.0L34.0 41.9L33.6 41.8L33.2 41.9L33.0 42.1L32.7 42.3L32.5 42.7L32.4 43.2L32.2 43.8L32.1 44.4L31.9 45.0L31.7 45.6L31.5 46.2L31.2 46.7L30.9 47.1L30.6 47.4L30.2 47.6L29.8 47.6L29.4 47.6L28.9 47.3L28.5 47.0L28.0 46.6L27.6 46.1L27.2 45.7L26.8 45.2L26.4 44.7L26.0 44.3L25.7 44.0L25.3 43.9L25.0 43.8L24.7 43.9L24.3 44.0L24.0 44.3L23.6 44.7L23.2 45.2L22.8 45.7L22.4 46.1L22.0 46.6L21.5 47.0L21.1 47.3L20.6 47.6L20.2 47.6L19.8 47.6L19.4 47.4L19.1 47.1L18.8 46.7L18.5 46.2L18.3 45.6L18.1 45.0L17.9 44.4L17.8 43.8L17.6 43.2L17.5 42.7L17.3 42.3L17.0 42.1L16.8 41.9L16.4 41.8L16.0 41.9L15.6 42.0L15.1 42.2L14.5 42.5L13.9 42.7L13.3 43.0L12.7 43.2L12.1 43.4L11.6 43.4L11.1 43.4L10.7 43.3L10.4 43.0L10.2 42.7L10.0 42.2L10.0 41.7L10.0 41.1L10.0 40.5L10.2 39.8L10.3 39.2L10.4 38.6L10.5 38.1L10.5 37.6L10.5 37.2L10.4 36.8L10.2 36.6L9.9 36.4L9.5 36.3L9.0 36.2L8.4 36.2L7.8 36.2L7.1 36.2L6.5 36.1L5.9 36.0L5.3 35.9L4.8 35.7L4.4 35.5L4.2 35.2L4.0 34.8L4.0 34.4L4.1 33.9L4.3 33.4L4.6 32.8L4.9 32.3L5.3 31.8L5.7 31.3L6.0 30.8L6.3 30.4L6.6 29.9L6.7 29.6L6.7 29.2L6.6 28.9L6.3 28.6L6.0 28.4L5.5 28.1L5.0 27.8L4.5 27.5L3.9 27.2L3.3 26.9L2.8 26.6L2.4 26.2L2.1 25.8L1.9 25.4L1.8 25.0L1.9 24.6L2.1 24.2L2.4 23.8L2.8 23.4L3.3 23.1L3.9 22.8L4.5 22.5L5.0 22.2L5.5 21.9L6.0 21.6L6.3 21.4L6.6 21.1L6.7 20.8L6.7 20.4L6.6 20.1L6.3 19.6L6.0 19.2L5.7 18.7L5.3 18.2L4.9 17.7L4.6 17.2L4.3 16.6L4.1 16.1L4.0 15.6L4.0 15.2L4.2 14.8L4.4 14.5L4.8 14.3L5.3 14.1L5.9 14.0L6.5 13.9L7.1 13.8L7.8 13.8L8.4 13.8L9.0 13.8L9.5 13.7L9.9 13.6L10.2 13.4L10.4 13.2L10.5 12.8L10.5 12.4L10.5 11.9L10.4 11.4L10.3 10.8L10.2 10.2L10.0 9.5L10.0 8.9L10.0 8.3L10.0 7.8L10.2 7.3L10.4 7.0L10.7 6.7L11.1 6.6L11.6 6.6L12.1 6.6L12.7 6.8L13.3 7.0L13.9 7.3L14.5 7.5L15.0 7.8L15.6 8.0L16.0 8.1L16.4 8.2L16.8 8.1L17.0 7.9L17.3 7.7L17.5 7.3L17.6 6.8L17.8 6.2L17.9 5.6L18.1 5.0L18.3 4.4L18.5 3.8L18.8 3.3L19.1 2.9L19.4 2.6L19.8 2.4L20.2 2.4L20.6 2.4L21.1 2.7L21.5 3.0L22.0 3.4L22.4 3.9L22.8 4.3L23.2 4.8L23.6 5.3L24.0 5.7L24.3 6.0L24.7 6.1L25.0 6.2L25.3 6.1L25.7 6.0L26.0 5.7L26.4 5.3L26.8 4.8L27.2 4.3L27.6 3.9L28.0 3.4L28.5 3.0L28.9 2.7L29.4 2.4L29.8 2.4L30.2 2.4L30.6 2.6L30.9 2.9L31.2 3.3L31.5 3.8L31.7 4.4L31.9 5.0L32.1 5.6L32.2 6.2L32.4 6.8L32.5 7.3L32.7 7.7L33.0 7.9L33.2 8.1L33.6 8.2L34.0 8.1L34.4 8.0L35.0 7.8L35.5 7.5L36.1 7.3L36.7 7.0L37.3 6.8L37.9 6.6L38.4 6.6L38.9 6.6L39.3 6.7L39.6 7.0L39.8 7.3L40.0 7.8L40.0 8.3L40.0 8.9L40.0 9.5L39.8 10.2L39.7 10.8L39.6 11.4L39.5 11.9L39.5 12.4L39.5 12.8L39.6 13.2L39.8 13.4L40.1 13.6L40.5 13.7L41.0 13.8L41.6 13.8L42.2 13.8L42.9 13.8L43.5 13.9L44.1 13.9L44.7 14.1L45.2 14.3L45.6 14.5L45.8 14.8L46.0 15.2L46.0 15.6L45.9 16.1L45.7 16.6L45.4 17.2L45.1 17.7L44.7 18.2L44.3 18.7L44.0 19.2L43.7 19.6L43.4 20.1L43.3 20.4L43.3 20.8L43.4 21.1L43.7 21.4L44.0 21.6L44.5 21.9L45.0 22.2L45.5 22.5L46.1 22.8L46.7 23.1L47.2 23.4L47.6 23.8L47.9 24.2L48.1 24.6L48.2 25.0Z"/></svg><i>›</i></button>
-<p class="chapter" aria-live="polite">( <b>Start</b> )</p>
-
-<div class="panel" id="sobre" role="dialog" aria-modal="true" aria-labelledby="sobre-t" aria-hidden="true">
-  <div class="panel__bg"></div>
-  <div class="panel__sheet">
-    <button class="panel__close" type="button" aria-label="Close">close ✕</button>
-    <div class="pcol pcol--1">
-      <p class="kicker" id="sobre-t">About me · Résumé</p>
-      <h3 class="big">From reading people in a dining room to designing for them on a screen.</h3>
-      <div class="cv__blurb">
+    <div class="perfil-grid">
+      <div class="card card--about">
+        <p class="label">About me</p>
+        <h3 class="big">From reading people in a dining room to designing for them on a screen.</h3>
+        <div class="cv__blurb">
                 <p>I'm a UX/UI designer based in Barcelona, with intensive training at NEOLAND. Before digital design, I spent seven years in fine dining, leading teams and designing service experiences.</p>
                 <p>That's where I learned to read people, to work under pressure with zero margin for error, and to think about the person in front of you before the product. Today I bring that same mindset to digital products. I'm looking for my first UX/UI role, where I can grow, contribute and keep learning in a real team.</p>
               </div>
-      <ul class="contact-list">
-      <li><a href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com <span>↗</span></a></li>
-      <li><a href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a></li>
-      <li><a href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>CV, Spanish (PDF) <span>↓</span></a></li>
-    </ul>
-    </div>
-    <div class="pcol pcol--2">
-      <div class="cv__block">
+      </div>
+      <div class="card"><div class="cv__block">
                 <p class="cv__label">Experience</p>
                 <p class="cv__lead">My background in hospitality shaped me as a user-focused professional: team leadership, managing complex processes and designing end-to-end service experiences — skills that transfer directly to digital products.</p>
                 <div class="xp">
@@ -147,10 +96,8 @@
                   <div class="row"><div><div class="role">Bartender</div><div class="org">Bar X by Ricard Camarena, Valencia</div><div class="desc">Fast-paced, high-demand environment with a constant focus on customer satisfaction.</div></div><div class="yr">2022 – 2023</div></div>
                   <div class="row"><div><div class="role">Head chef</div><div class="org">El Almacén CT &amp; Cía.</div><div class="desc">End-to-end team leadership: menus, stock control, ordering and scheduling.</div></div><div class="yr">2018 – 2021</div></div>
                 </div>
-              </div>
-    </div>
-    <div class="pcol pcol--3">
-      <div class="cv__block">
+              </div></div>
+      <div class="card"><div class="cv__block">
                 <p class="cv__label">Skills</p>
                 <div class="skills">
                   <div class="row"><span class="k">Tools</span><span class="v">Figma, FigJam, Adobe XD, Tokens Studio, ProtoPie, Hotjar, GA4, Mixpanel, v0, Lovable, Bolt, HTML, CSS</span></div>
@@ -159,19 +106,76 @@
                   <div class="row"><span class="k">Methods</span><span class="v">Design Thinking, Lean UX, Design Sprint, Scrum/Kanban, UCD, Nielsen's heuristics</span></div>
                   <div class="row"><span class="k">Languages</span><span class="v">Spanish (native) · English C1</span></div>
                 </div>
-              </div>
-      <div class="cv__block">
+              </div><div class="cv__block">
                 <p class="cv__label">Education</p>
                 <div class="xp">
                   <div class="row"><div><div class="role">Master's in UX/UI Design</div><div class="org">NEOLAND, Barcelona</div></div><div class="yr">2024 – 2025</div></div>
                   <div class="row"><div><div class="role">Intensive Course in Design with Figma</div><div class="org">ESPAI escola d'informàtica i disseny</div></div><div class="yr">2026</div></div>
                   <div class="row"><div><div class="role">Higher Technical Degree in Sommelier Studies</div><div class="org">Centro Argentino de Vinos y Espirituosas</div></div><div class="yr">2021 – 2023</div></div>
                 </div>
-              </div>
+              </div></div>
     </div>
   </div>
-</div>
+</section>
 
-<script type="module" src="../assets/js/mar.js"></script>
+<section class="sheet" id="trabajos" data-color="red" aria-labelledby="trabajos-t" hidden>
+  <div class="sheet__bar">
+    <a class="back" href="#" data-close>← Back to the files</a>
+    <h2 class="sheet__title" id="trabajos-t">Work</h2>
+  </div>
+  <div class="sheet__body">
+    <div class="works">
+      <a class="work work--blue" href="hilo.html" style="--i:0;--tab:8%">
+        <span class="work__papers" aria-hidden="true">
+          <img src="../assets/img/hilo/hero-1.jpg" alt="">
+          <img src="../assets/img/hilo/hero-2.jpg" alt="">
+          <img src="../assets/img/hilo/hero-3.jpg" alt="">
+        </span>
+        <span class="work__body">
+          <span class="work__tab">01 · Hilo</span>
+          <span class="work__title">Hilo</span>
+          <span class="work__meta">Master's final project · 2026</span>
+          <span class="work__desc">Clinical continuity for chronic patients. End-to-end UX/UI design of an app that connects patients with their doctor between visits.</span>
+          <span class="work__cta">See case →</span>
+        </span>
+      </a>
+      <a class="work work--yellow" href="almacen.html" style="--i:1;--tab:40%">
+        <span class="work__papers" aria-hidden="true">
+          <img src="../assets/img/almacen/historia-fachada.webp" alt="">
+          <img src="../assets/img/almacen/fachada-noche.webp" alt="">
+          <img src="../assets/img/almacen/carta.webp" alt="">
+        </span>
+        <span class="work__body">
+          <span class="work__tab">02 · Almacén CT &amp; Cía</span>
+          <span class="work__title">Almacén CT &amp; Cía</span>
+          <span class="work__meta">Website redesign · Restaurant</span>
+          <span class="work__desc">Website redesign for a family-run countryside restaurant, set in an old general store from 1885.</span>
+          <span class="work__cta">See case →</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="contacto" data-color="lilac" aria-labelledby="contacto-t" hidden>
+  <div class="sheet__bar">
+    <a class="back" href="#" data-close>← Back to the files</a>
+    <h2 class="sheet__title" id="contacto-t">Contact</h2>
+  </div>
+  <div class="sheet__body">
+    <div class="contact-card">
+      <p class="contact-card__q">Shall we design something together?</p>
+      <a class="contact-card__mail" href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com</a>
+      <div class="perfil-links">
+        <a class="tag-btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="tag-btn" href="mailto:coarasapilar@gmail.com">Email ↗</a>
+        <a class="tag-btn tag-btn--solid" href="../assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>CV ↓</a>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — designed and coded by hand</span></footer>
+</section>
+
+<script src="../assets/js/fichero.js"></script>
 </body>
 </html>
