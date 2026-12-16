@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="es" href="https://coarasapilar-lang.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=La+Belle+Aurore&family=Playfair+Display:wght@500&family=Courier+Prime:wght@400;700&family=Montserrat:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/fichero.css">
 </head>
 <body class="home">
@@ -26,18 +26,26 @@
 
 <!-- ============ 2 · el cajón abierto con las fichas ============ -->
 <main id="fichas" class="drawer">
-  <header class="drawer__head">
-    <h1 class="name"><span class="name__line">Pilar Coarasa Díaz</span></h1>
-    <p class="role">Diseñadora UX/UI <i>✻</i> Barcelona</p>
-    <span class="lang"><b aria-current="true">ES</b> / <a href="en/index.html" hreflang="en" lang="en">EN</a></span>
-  </header>
-
-  <nav class="folders" aria-label="Apartados">
-    <a class="folder folder--olive" href="#perfil" data-open="perfil" style="--i:0;--tab:6%"><span class="folder__tab">Perfil</span></a>
-    <a class="folder folder--red" href="#trabajos" data-open="trabajos" style="--i:1;--tab:34%"><span class="folder__tab">Trabajos</span></a>
-    <a class="folder folder--lilac" href="#contacto" data-open="contacto" style="--i:2;--tab:62%"><span class="folder__tab">Contacto</span></a>
-    <div class="folder folder--navy" style="--i:3" aria-hidden="true"></div>
-  </nav>
+  <span class="lang drawer__lang"><b aria-current="true">ES</b> / <a href="en/index.html" hreflang="en" lang="en">EN</a></span>
+  <div class="cover">
+    <img class="cover__img" src="assets/img/portada-fichero.jpg" alt="" width="736" height="981">
+    <h1 class="cover__name"><span class="name__line">Pilar Coarasa Díaz</span></h1>
+    <p class="cover__role">Diseñadora UX/UI <i>✻</i> Barcelona</p>
+    <svg class="cover__stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="cv-c" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width=".8"/>
+      <text><textPath href="#cv-c" startOffset="0">DISEÑADORA UX/UI · BARCELONA · 2026 ·</textPath></text>
+      <text x="60" y="70" text-anchor="middle" class="st-mono">PCD</text>
+    </svg>
+    <nav class="cover__tabs" aria-label="Apartados">
+      <a class="ctab ctab--olive" href="#perfil" data-open="perfil">Perfil</a>
+      <a class="ctab ctab--lilac" href="#contacto" data-open="contacto">Contacto</a>
+      <a class="ctab ctab--red" href="#trabajos" data-open="trabajos">Trabajos</a>
+      <a class="ctab ctab--cream" href="hilo.html">Hilo</a>
+      <a class="ctab ctab--navy" href="almacen.html">Almacén CT &amp; Cía</a>
+    </nav>
+  </div>
 </main>
 
 <!-- ============ 3 · apartados sobre papel cuadriculado ============ -->
