@@ -8,90 +8,114 @@
 <meta property="og:title" content="Pilar Coarasa Díaz — UX/UI Designer">
 <meta property="og:description" content="Diseñadora UX/UI que convierte la investigación con personas en producto digital claro y útil.">
 <meta property="og:image" content="https://coarasapilar-lang.github.io/assets/img/hilo/hero-2.jpg">
+<meta name="theme-color" content="#5fb7bf">
 <link rel="alternate" hreflang="en" href="https://coarasapilar-lang.github.io/en/">
 <link rel="alternate" hreflang="es" href="https://coarasapilar-lang.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mar.css">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip" href="#viaje">Saltar al contenido</a>
+<canvas id="mar" aria-hidden="true"></canvas>
+
+<div class="loader" aria-hidden="true">
+  <svg class="loader__wave" viewBox="0 0 40 12"><path d="M1 6 Q 6 0 11 6 T 21 6 T 31 6 T 39 6"/></svg>
+  <span>cargando</span>
+</div>
 
 <header class="top">
-  <a class="top__name" href="#perfil">Pilar Coarasa Díaz</a>
-  <nav aria-label="Principal">
-    <a class="navlink hide-sm" href="#perfil">Perfil</a>
-    <a class="navlink hide-sm" href="#cv">CV</a>
-    <a class="navlink" href="#hilo">Trabajos</a>
-    <a class="navlink hide-sm" href="#contacto">Contacto</a>
-    <span class="lang"><span aria-current="true">ES</span><a href="en/index.html" hreflang="en" lang="en">EN</a></span>
+  <p class="top__left hide-sm">Busco mi primer rol en UX/UI <span>· Barcelona</span></p>
+  <a class="top__mid" href="#" data-go="0">Pilar Coarasa <i>✻</i> Diseñadora UX/UI</a>
+  <nav class="top__right" aria-label="Principal">
+    <a href="#sobre" data-panel="sobre">sobre mí</a><i aria-hidden="true">✻</i>
+    <a href="#trabajos" data-go="2">trabajos</a><i aria-hidden="true">✻</i>
+    <a href="#contacto" data-go="4">contacto</a><i aria-hidden="true">✻</i>
+    <span class="lang"><b aria-current="true">ES</b> / <a href="en/index.html" hreflang="en" lang="en">EN</a></span>
   </nav>
 </header>
 
-<div class="bgs" aria-hidden="true"><i class="bg--lino"></i><i class="bg--rosa"></i><i class="bg--oliva"></i></div>
+<main id="viaje" class="stations">
 
-<main id="main" class="deck">
-
-  <!-- 1 · PERFIL -->
-  <section class="scene scene--lino" id="perfil" data-name="Perfil" data-hold="0.5">
-    <div class="scene__inner">
-      <div class="wrap perfil">
-        <div>
-          <p class="perfil__kicker" data-m='{"out":[-20,-25,-8,1,0]}'>
-            <span class="beads" role="img" aria-label="Pilar, escrito con abalorios de letras"><img src="assets/img/stickers/bead-p.png" alt=""><img src="assets/img/stickers/bead-i.png" alt=""><img src="assets/img/stickers/bead-l.png" alt=""><img src="assets/img/stickers/bead-a.png" alt=""><img src="assets/img/stickers/bead-r.png" alt=""></span>
-            Portfolio · UX/UI
-          </p>
-          <h1 data-m='{"hold":[0,-3,0,1],"out":[-35,-12,-6,0.9,0]}'>Diseñadora UX/UI que convierte la <em>investigación con personas</em> en producto digital <em>claro y útil</em>.</h1>
-          <p class="perfil__sub" data-m='{"out":[-25,6,0,1,0]}'>Barcelona · Caso destacado: <b>Hilo</b>, app de salud para pacientes crónicos</p>
-          <div class="btns" data-m='{"out":[-10,35,8,1,0]}'>
-            <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Descargar CV ↓</a>
-            <a class="btn" href="mailto:coarasapilar@gmail.com">Email</a>
-            <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
-        </div>
-
-        <article class="ficha sheet sheet--ficha drop" aria-label="Ficha personal" data-m='{"hold":[-3,-5,6,1.04],"out":[30,-55,25,0.8,0]}'>
-          <img class="sticker s1" src="assets/img/stickers/star-gold.png" alt="" data-m='{"hold":[0,0,90,1.2],"out":[-10,-10,200,1.5,0]}'>
-          <img class="sticker clip" src="assets/img/stickers/clip-gold.png" alt="">
-          <div class="ficha__head"><span>Ficha personal</span><span>Nº 2026 · BCN</span></div>
-          <div class="ficha__body">
-            <figure class="ficha__photo"><img src="assets/img/me/pilar-a-bn.webp" alt="Retrato de Pilar Coarasa Díaz" width="900" height="1125"></figure>
-            <dl>
-              <dt>Nombre</dt><dd>Pilar Coarasa Díaz</dd>
-              <dt>Profesión</dt><dd>Diseñadora UX/UI</dd>
-              <dt>Base</dt><dd>Barcelona</dd>
-              <dt>Formación</dt><dd>Máster en Diseño UX/UI · NEOLAND</dd>
-              <dt>Idiomas</dt><dd>Español (nativo) · Inglés C1</dd>
-            </dl>
-          </div>
-          <p class="ficha__foot">Busco mi primer rol en UX/UI donde crecer, aportar y seguir aprendiendo en un equipo real.</p>
-          <span class="stamp" aria-hidden="true">Disponible</span>
-          <img class="sticker s2" src="assets/img/stickers/star-pink.png" alt="" data-m='{"hold":[0,0,-120,1.2],"out":[10,20,-200,1.5,0]}'>
-        </article>
-      </div>
-    </div>
-    <div class="scene__shade"></div>
+  <section class="station station--intro" data-name="Superficie">
+    <h1 class="visually-hidden">Pilar Coarasa Díaz — Diseñadora UX/UI</h1>
+    <svg class="script script--name" viewBox="0 0 1000 260" aria-hidden="true"><text x="500" y="175" text-anchor="middle">Pilar Coarasa</text></svg>
+    <p class="intro__sub">Diseñadora UX/UI <i>✻</i> Barcelona</p>
+    <a class="paren" href="#perfil" data-go="1">empezar a bucear</a>
   </section>
 
-  <!-- 2 · CV -->
-  <section class="scene scene--lino" id="cv" data-name="Sobre mí · CV" data-hold="0.3">
-    <div class="scene__inner">
-      <div class="wrap cv">
-        <div class="cv__sheet sheet" data-m='{"in":[0,45,7,0.9,0],"out":[-8,-55,-8,0.85,0]}'>
-          <span class="tape tape--top tape--pink" aria-hidden="true" data-m='{"in":[15,-25,-40,1,0],"d":0.45}'></span>
-          <img class="sticker cv__s1" src="assets/img/stickers/star-olive.png" alt="" data-m='{"in":[-30,-30,-220,1.6,0],"d":0.55,"hold":[0,0,60,1]}'>
-          <img class="sticker cv__s2" src="assets/img/stickers/clip-pink.png" alt="" data-m='{"in":[30,-10,60,1,0],"d":0.6}'>
-          <div class="cv__title" data-m='{"in":[0,-6,0,1,0],"d":0.3}'>
-            <div><p class="cv__label">Expediente</p><h2>Sobre mí · Currículum</h2></div>
-            <div class="btns">
-              <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↓</a>
-              <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-              <a class="btn" href="mailto:coarasapilar@gmail.com">Email ↗</a>
-            </div>
-          </div>
-          <div class="cv__grid">
-            <div data-m='{"in":[-18,4,-2,1,0],"d":0.35}'>
+  <section class="station station--perfil" id="perfil" data-name="Perfil">
+    <div class="perfil">
+      <p class="kicker">Perfil</p>
+      <h2 class="statement">Diseñadora UX/UI que convierte la <em>investigación con personas</em> en producto digital <em>claro y útil</em>.</h2>
+      <p class="sub">Barcelona · Caso destacado: <b>Hilo</b>, app de salud para pacientes crónicos</p>
+      <div class="links">
+        <a class="pill pill--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Descargar CV ↓</a>
+        <a class="pill" href="mailto:coarasapilar@gmail.com">Email</a>
+        <a class="pill" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="paren" href="#sobre" data-panel="sobre">sobre mí y CV completo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="station station--work" id="trabajos" data-name="01 · Hilo">
+    <p class="kicker kicker--top">Trabajos · 01 / 02</p>
+    <svg class="script script--title" viewBox="0 0 1000 300" aria-hidden="true"><text x="500" y="215" text-anchor="middle">Hilo</text></svg>
+    <h2 class="visually-hidden">Hilo</h2>
+    <div class="work__info">
+      <p class="work__meta">Proyecto final de máster · 2026</p>
+      <p>Continuidad clínica para pacientes crónicos. Diseño UX/UI end-to-end de una app que conecta al paciente con su médico entre visitas.</p>
+      <a class="paren" href="hilo.html">ver proyecto</a>
+    </div>
+  </section>
+
+  <section class="station station--work station--right" id="almacen" data-name="02 · Almacén">
+    <p class="kicker kicker--top">Trabajos · 02 / 02</p>
+    <svg class="script script--title" viewBox="0 0 1000 300" aria-hidden="true"><text x="500" y="215" text-anchor="middle">Almacén</text></svg>
+    <h2 class="visually-hidden">Almacén CT &amp; Cía</h2>
+    <div class="work__info">
+      <p class="work__meta">Almacén CT &amp; Cía · Rediseño web · Restaurante</p>
+      <p>Rediseño de la web de un restaurante de campo familiar, en un antiguo almacén de ramos generales de 1885.</p>
+      <a class="paren" href="almacen.html">ver proyecto</a>
+    </div>
+  </section>
+
+  <section class="station station--contact" id="contacto" data-name="Contacto">
+    <p class="kicker">Contacto · un mensaje en una botella</p>
+    <h2 class="contact__title">¿Diseñamos algo juntos?</h2>
+    <a class="contact__mail" href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com</a>
+    <div class="links">
+      <a class="pill" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pill" href="mailto:coarasapilar@gmail.com">Email ↗</a>
+      <a class="pill pill--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↓</a>
+    </div>
+    <footer class="foot"><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — diseñado y codeado a mano</span></footer>
+  </section>
+</main>
+
+<div class="scroller" aria-hidden="true"></div>
+
+<div class="hud" aria-hidden="true">
+  <p class="depth">profundidad <b>superficie</b></p>
+</div>
+<button class="arrow arrow--prev" type="button" aria-label="Apartado anterior">‹</button>
+<button class="arrow arrow--next" type="button" aria-label="Apartado siguiente">›</button>
+<p class="chapter" aria-live="polite">( <b>Superficie</b> )</p>
+
+<div class="panel" id="sobre" role="dialog" aria-modal="true" aria-labelledby="sobre-t" aria-hidden="true">
+  <div class="panel__bg"></div>
+  <div class="panel__sheet">
+    <button class="panel__close" type="button" aria-label="Cerrar">cerrar ✕</button>
+    <p class="kicker">Sobre mí · Currículum</p>
+    <h2 id="sobre-t" class="visually-hidden">Sobre mí</h2>
+    <div class="links links--panel">
+      <a class="pill pill--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↓</a>
+      <a class="pill" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pill" href="mailto:coarasapilar@gmail.com">Email ↗</a>
+    </div>
+    <div class="cv__grid">
+            <div>
               <h3 class="big">De leer a las personas en una sala a diseñarlo en una pantalla.</h3>
               <div class="cv__blurb">
                 <p>Soy diseñadora UX/UI con base en Barcelona y formación intensiva en NEOLAND. Antes del diseño digital pasé siete años en alta gastronomía liderando equipos y diseñando experiencias de servicio.</p>
@@ -109,7 +133,7 @@
                 </div>
               </div>
             </div>
-            <div data-m='{"in":[18,8,2,1,0],"d":0.45}'>
+            <div>
               <div class="cv__block">
                 <p class="cv__label">Habilidades</p>
                 <div class="skills">
@@ -130,109 +154,9 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-    <div class="scene__shade"></div>
-  </section>
-
-  <!-- 3 · HILO -->
-  <section class="scene scene--rosa" id="hilo" data-name="Trabajo 01 · Hilo" data-hold="0.9">
-    <div class="scene__inner">
-      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Hilo · continuidad clínica ·</span><span>Hilo · continuidad clínica ·</span></div></div>
-      <div class="project">
-        <div class="project__card">
-          <a class="project__cover" href="hilo.html" aria-label="Ver el caso Hilo" data-m='{"in":[-50,35,-14,0.8,0],"hold":[2,-2,3,1.03],"out":[-45,-45,-12,0.8,0]}'>
-            <div class="folder">
-              <div class="folder__back"></div>
-              <span class="folder__tab">01 · Hilo</span>
-              <div class="folder__phones">
-                <img src="assets/img/hilo/hero-1.jpg" alt="Hilo: registro de síntomas por voz" data-m='{"in":[0,30,0,1,1],"d":0.35,"hold":[-4,-9,-12,1.08],"out":[-10,-40,-30,1,0]}'>
-                <img src="assets/img/hilo/hero-2.jpg" alt="Hilo: resumen para la visita" data-m='{"in":[0,34,0,1,1],"d":0.45,"hold":[0,-15,0,1.14],"out":[0,-55,0,1,0]}'>
-                <img src="assets/img/hilo/hero-3.jpg" alt="Hilo: vista del médico con pacientes que requieren atención" data-m='{"in":[0,30,0,1,1],"d":0.55,"hold":[4,-9,12,1.08],"out":[10,-40,30,1,0]}'>
-              </div>
-              <div class="folder__front"><span>UX/UI end-to-end</span><span>2026</span></div>
-              <img class="sticker clip" src="assets/img/stickers/clip-pink.png" alt="" data-m='{"in":[5,-30,50,1,0],"d":0.6}'>
-              <img class="sticker s1" src="assets/img/stickers/star-olive.png" alt="" data-m='{"in":[-20,20,-220,1.6,0],"d":0.5,"hold":[0,0,140,1.2]}'>
-            </div>
-          </a>
-          <div class="project__info sheet" data-m='{"in":[55,15,14,0.9,0],"d":0.15,"hold":[0,-4,-2,1],"out":[45,-50,16,0.9,0]}'>
-            <span class="tape tape--top" aria-hidden="true" data-m='{"in":[0,-20,-25,1.3,0],"d":0.55}'></span>
-            <p class="project__index">Trabajos · 01 / 02</p>
-            <h2>Hilo</h2>
-            <p class="project__index" style="text-transform:none;letter-spacing:.02em">Proyecto final de máster · 2026</p>
-            <p class="project__desc">Continuidad clínica para pacientes crónicos. Diseño UX/UI end-to-end de una app que conecta al paciente con su médico entre visitas.</p>
-            <a class="btn btn--olive" href="hilo.html">Ver caso →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="scene__shade"></div>
-  </section>
-
-  <!-- 4 · ALMACÉN -->
-  <section class="scene scene--oliva" id="almacen" data-name="Trabajo 02 · Almacén" data-hold="0.9">
-    <div class="scene__inner">
-      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Almacén CT &amp; Cía ·</span><span>Almacén CT &amp; Cía ·</span></div></div>
-      <div class="project">
-        <div class="project__card">
-          <div class="project__info sheet" data-m='{"in":[-55,15,-12,0.9,0],"hold":[0,-4,2,1],"out":[-45,-50,-14,0.9,0]}'>
-            <span class="tape tape--top tape--pink" aria-hidden="true" data-m='{"in":[0,-20,25,1.3,0],"d":0.5}'></span>
-            <p class="project__index">Trabajos · 02 / 02</p>
-            <h2>Almacén CT&nbsp;&amp;&nbsp;Cía</h2>
-            <p class="project__index" style="text-transform:none;letter-spacing:.02em">Rediseño web · Restaurante</p>
-            <p class="project__desc">Rediseño de la web de un restaurante de campo familiar, en un antiguo almacén de ramos generales de 1885.</p>
-            <a class="btn btn--solid" href="almacen.html">Ver caso →</a>
-          </div>
-          <a class="project__cover" href="almacen.html" aria-label="Ver el caso Almacén CT & Cía">
-            <div class="pile">
-              <figure class="polaroid p1" data-m='{"in":[45,60,30,0.8,0],"d":0.1,"hold":[-2,-3,-4,1],"out":[35,-60,22,0.8,0]}'><span class="tape tape--tl tape--clear" aria-hidden="true"></span><img src="assets/img/almacen/fachada-noche.webp" alt="Fachada de El Almacén iluminada de noche, con toldos a rayas y mesas en la vereda"><figcaption>Azcuénaga, hoy</figcaption></figure>
-              <figure class="polaroid p2" data-m='{"in":[60,45,-45,0.8,0],"d":0.3,"hold":[3,3,5,1.04],"out":[55,-40,-30,0.8,0]}'><img src="assets/img/almacen/historia-fachada.webp" alt="Fotografía antigua de la fachada del almacén de ramos generales"><figcaption>la esquina, en sus inicios</figcaption></figure>
-              <img class="sticker seal" src="assets/img/almacen/sello.png" alt="" data-m='{"in":[0,0,-70,3,0],"d":0.7,"out":[0,-35,90,0.5,0]}'>
-              <img class="sticker s1" src="assets/img/stickers/star-gold.png" alt="" data-m='{"in":[25,-30,220,1.6,0],"d":0.5,"hold":[0,0,-140,1.2]}'>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="scene__shade"></div>
-  </section>
-
-  <!-- 5 · CONTACTO -->
-  <section class="scene scene--lino" id="contacto" data-name="Contacto" data-hold="0.25">
-    <div class="scene__inner">
-      <div class="contact">
-        <div class="postal sheet" data-m='{"in":[0,65,-14,0.85,0]}'>
-          <span class="tape tape--tl" aria-hidden="true" data-m='{"in":[-20,-20,-35,1.2,0],"d":0.6}'></span>
-          <div class="postal__left">
-            <p class="eyebrow">Contacto</p>
-            <h2>¿Diseñamos algo juntos?</h2>
-            <a class="mail" href="mailto:coarasapilar@gmail.com">coarasapilar@gmail.com</a>
-            <div class="btns">
-              <a class="btn" href="https://www.linkedin.com/in/pilar-coarasa-diaz/" target="_blank" rel="noopener">LinkedIn ↗</a>
-              <a class="btn" href="mailto:coarasapilar@gmail.com">Email ↗</a>
-              <a class="btn btn--solid" href="assets/cv/CV_Pilar_Coarasa_Diaz.pdf" download>Currículum ↓</a>
-            </div>
-          </div>
-          <div class="postal__right" aria-hidden="true">
-            <div class="postal__stampbox" data-m='{"in":[30,-40,35,1.4,0],"d":0.5}'><img src="assets/img/stickers/star-pink.png" alt=""></div>
-            <div class="postmark" data-m='{"in":[0,0,-90,2.5,0],"d":0.75}'>Barcelona<br>· 2026 ·</div>
-            <div class="postal__lines"><div>Para: tu equipo</div><div>De: Pilar Coarasa Díaz</div><div>Barcelona</div></div>
-          </div>
-        </div>
-        <div class="foot" data-m='{"in":[0,10,0,1,0],"d":0.6}'><span>© 2026 · Pilar Coarasa Díaz</span><span>Barcelona — diseñado y codeado a mano</span></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div class="progress" aria-hidden="true"><i></i></div>
-<div class="chapter" role="navigation" aria-label="Apartados">
-  <button class="prev" type="button" aria-label="Apartado anterior">↑</button>
-  <b aria-live="polite">Perfil</b>
-  <button class="next" type="button" aria-label="Apartado siguiente">↓</button>
+  </div>
 </div>
 
-<script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/mar.js"></script>
 </body>
 </html>
