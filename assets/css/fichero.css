@@ -1,5 +1,6 @@
 /* Portfolio de Pilar Coarasa · el fichero */
 :root{
+  --tex:url(../img/paper.webp); --tex-size:720px;
   --ink:#2a2318; --ink-2:#5b5244; --paper:#f4efe2; --grid:rgba(60,150,150,.28); --grid-2:rgba(60,150,150,.5);
   --mustard:#d9a321; --mustard-2:#b8851a; --mustard-3:#f0c24a;
   --olive:#a39a3c; --red:#d34a33; --lilac:#b9a3d6; --navy:#2f4f86; --blue:#a9c2e6; --yellow:#efe39a; --cream:#efe6d2;
@@ -342,3 +343,21 @@ ul.clean li::before{content:"✻";position:absolute;left:0;top:0;color:var(--red
 .quote p,.persona .q{font-size:1.35rem;line-height:1.3}
 .idt .w{font-size:1.25rem}
 figcaption{font-size:1.3rem}
+
+/* =====================================================
+   TEXTURA DE PAPEL REAL (cartón gastado, fibras, motas)
+   se suma encima del grano original: el color de cada fondo no cambia
+   ===================================================== */
+.dw::before,.folder::before,.sheet__bar::before,.work__body::before,.case-bar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--tex) 0 0/var(--tex-size);mix-blend-mode:soft-light;opacity:1;pointer-events:none;z-index:0}
+.grid-paper,.sheet,body.case{background-image:var(--tex),var(--noise),
+    linear-gradient(var(--grid-2) 1px, transparent 1px), linear-gradient(90deg, var(--grid-2) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:var(--tex-size),220px 220px,70px 70px,70px 70px,14px 14px,14px 14px;background-blend-mode:soft-light,multiply,normal,normal,normal,normal}
+.drawer{background:var(--tex) 0 0/var(--tex-size), var(--noise) 0 0/220px, radial-gradient(120% 80% at 50% 0%, #f2c44e 0%, var(--mustard) 55%, #a97716 100%);background-blend-mode:soft-light,multiply,normal}
+.folder__tab,.work__tab,.case-bar__tab,.sheet__title,.tag-btn,.pill,.tag,.quote,.takeaways>div{background-image:var(--tex);background-size:var(--tex-size);background-blend-mode:soft-light}
+.tag-btn--solid,.pill--solid{background-color:var(--mustard)}
+.idcard::before,.card::after,.contact-card::after,.case-paper::after,.persona::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--tex) 0 0/var(--tex-size);mix-blend-mode:soft-light;pointer-events:none;z-index:2}
+.persona{position:relative}
+/* bordes gastados de las carpetas */
+.folder,.work__body{box-shadow:0 -6px 16px -6px rgba(40,25,5,.45), inset 0 1px 0 rgba(255,245,225,.35), inset 0 0 0 1px rgba(255,240,215,.12), inset 0 3px 6px -2px rgba(255,240,215,.25)}
+.folder__tab::before,.folder__tab::after{background-blend-mode:soft-light}
