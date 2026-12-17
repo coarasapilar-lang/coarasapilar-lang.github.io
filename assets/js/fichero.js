@@ -108,7 +108,7 @@
 
 /* portada: la carpeta bajo el cursor sube entera; clic en la carpeta abre su apartado */
 (function () {
-  var papers = document.querySelectorAll('.tab__paper');
+  var papers = document.querySelectorAll('.tab__hit');
   function lift(tab) {
     document.querySelectorAll('.tab.lift').forEach(function (t) { if (t !== tab) t.classList.remove('lift'); });
     if (tab) tab.classList.add('lift');
