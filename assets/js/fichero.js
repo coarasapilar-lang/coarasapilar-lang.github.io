@@ -105,3 +105,28 @@
   });
   if (startHash) openSheet(startHash);
 })();
+
+/* portada: la carpeta bajo el cursor sube entera; clic en la carpeta abre su apartado */
+(function () {
+  var papers = document.querySelectorAll('.tab__paper');
+  function lift(tab) {
+    document.querySelectorAll('.tab.lift').forEach(function (t) { if (t !== tab) t.classList.remove('lift'); });
+    if (tab) tab.classList.add('lift');
+  }
+  papers.forEach(function (p) {
+    var tab = p.parentElement;
+    p.addEventListener('pointerenter', function () { lift(tab); });
+    p.addEventListener('click', function () {
+      var l = tab.querySelector(':scope > .tab__label');
+      if (l) l.click();
+    });
+    var l = tab.querySelector(':scope > .tab__label');
+    if (l) {
+      l.addEventListener('pointerenter', function () { lift(tab); });
+      l.addEventListener('focus', function () { lift(tab); });
+      p.style.cursor = 'pointer';
+    }
+  });
+  var nav = document.querySelector('.cover__tabs');
+  if (nav) nav.addEventListener('pointerleave', function () { lift(null); });
+})();
