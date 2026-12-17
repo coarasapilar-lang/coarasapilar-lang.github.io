@@ -406,3 +406,19 @@ figcaption{font-size:1.3rem}
 .ctab--navy{color:#e9e4da}
 .cover__name .name__line{transition-delay:.7s}
 .cover__role{transition-delay:1.6s}
+
+/* portada a sangre: las carpetas llegan a los bordes y arriba sigue el celeste */
+.drawer{display:block;height:100vh;height:100svh;min-height:0;padding:0;overflow:hidden;background:#b9cbe0}
+.cover{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(100vw, calc(100svh * 720 / 956));aspect-ratio:720/956;box-shadow:none;transform:translateY(100%);transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .2s}
+.stage-4 .cover{transform:none}
+.cover__img{position:absolute;inset:auto;left:50%;bottom:0;translate:-50% 0;width:calc(2720 / 720 * 100%);max-width:none;height:auto}
+.cover__name{top:12.5%}
+.cover__role{top:25.6%}
+.cover__stamp{left:4.6%;top:65.1%}
+.drawer__lang{color:#2b1712}
+@media (max-width:760px){.cover{width:100vw}}
+.ctab--olive{left:31.0%;top:37.5%}
+.ctab--lilac{left:73.6%;top:46.8%}
+.ctab--red{left:29.9%;top:49.1%}
+.ctab--cream{left:80.0%;top:62.6%}
+.ctab--navy{left:61.5%;top:82.4%}
