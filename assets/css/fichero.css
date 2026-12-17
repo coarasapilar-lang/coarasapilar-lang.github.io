@@ -422,3 +422,25 @@ figcaption{font-size:1.3rem}
 .ctab--red{left:29.9%;top:49.1%}
 .ctab--cream{left:80.0%;top:62.6%}
 .ctab--navy{left:61.5%;top:82.4%}
+
+/* solapas recortadas de la foto: se levantan al pasar el cursor */
+.tab--olive .tab__paper{clip-path:polygon(10.56% 37.97%, 12.78% 33.05%, 13.75% 32.32%, 45.83% 32.32%, 46.81% 33.05%, 49.03% 37.97%)}
+.tab--lilac .tab__paper{clip-path:polygon(48.33% 47.18%, 50.56% 41.42%, 51.53% 40.69%, 88.89% 40.69%, 89.86% 41.42%, 92.08% 47.18%)}
+.tab--red .tab__paper{clip-path:polygon(5.00% 47.70%, 7.22% 43.83%, 8.19% 43.10%, 45.83% 43.10%, 46.81% 43.83%, 49.03% 47.70%)}
+.tab--cream .tab__paper{clip-path:polygon(60.14% 62.55%, 62.36% 56.80%, 63.33% 56.07%, 94.44% 56.07%, 95.42% 56.80%, 97.64% 62.55%)}
+.tab--navy .tab__paper{clip-path:polygon(36.11% 81.38%, 38.33% 76.36%, 39.31% 75.63%, 81.25% 75.63%, 82.22% 76.36%, 84.44% 81.38%)}
+
+.cover__img{width:calc(3420 / 720 * 100%);left:calc(-700 / 720 * 100%);translate:none}
+.tab{position:absolute;inset:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1), filter .55s}
+.tab__paper{position:absolute;inset:0;pointer-events:auto;background:url(../img/portada-fichero.jpg) no-repeat;
+  background-size:calc(3420 / 720 * 100cqw) auto;background-position:calc(-700 / 720 * 100cqw) calc((956 - 1656) / 720 * 100cqw)}
+a.tab .tab__paper{cursor:pointer}
+.tab:hover,.tab:focus-visible{transform:translateY(-1.8cqw) rotate(-.4deg);filter:drop-shadow(0 .8cqw .7cqw rgba(30,20,10,.28))}
+.tab:focus-visible{outline:none}
+.tab__label{position:absolute;translate:-50% -50%;pointer-events:auto;font-family:'Courier Prime',ui-monospace,monospace;font-size:2.4cqw;letter-spacing:.08em;text-transform:uppercase;color:#2b1712;white-space:nowrap;transition:letter-spacing .4s}
+.tab:hover .tab__label{letter-spacing:.14em}
+.tab--olive .tab__label{left:30.4%;top:36.3%}
+.tab--lilac .tab__label{left:71.9%;top:45.5%}
+.tab--red .tab__label{left:29.4%;top:47.9%}
+.tab:nth-child(1){transition-delay:0s}
+@media (min-width:761px){.cover{left:calc(13vw - min(100vw, 100svh * 720 / 956) * .05);translate:0 0}}
